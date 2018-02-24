@@ -32,9 +32,11 @@ private void basicGameLoop(long gesamtZeit, long deltaZeit) {
 }
 ----
 
-Dabei fällt auf, dass der Spielschleife zwei Werte übergeben werden: `gesamtZeit` und `deltaZeit`. Dabei ist `gesamtZeit` die seit Spielbeginn vergangene Zeit in Millisekunden (ms), und `deltaZeit` die seit dem letzten Frame vergangene Zeit in ms. Beide Werte werden gebraucht, um Dinge wie z.B. die Strecke auszurechnen, die ein Sprite in diesem Frame zurücklegen muss, damit eine bestimmte Geschwindigkeit erreicht wird.
+Dabei fällt auf, dass der Spielschleife zwei Werte übergeben werden: `gesamtZeit` und `deltaZeit`. `gesamtZeit` ist die seit Spielbeginn vergangene Zeit in Millisekunden (ms), und `deltaZeit` die seit dem letzten Frame vergangene Zeit in ms.
 
-Wie zu sehen ist, werden erst alle ImageSprites animiert, dann alle TextSprites und dann eine ggf. vorhandene TileMap. Danach wird eine Methode gameloop() aufgerufen, die standartmäßig erstmal nichts macht, aber im Spiel überschrieben werden kann, z.B. um das aktuelle Wetter im Spiel auszurechnen (die Methode `bestimmeAktuellesWetter` nuss natürlich noch sinnvoll geschriebene werden):
+Beide Werte werden gebraucht, um Dinge wie z.B. die Strecke auszurechnen, die ein Sprite in diesem Frame zurücklegen muss, damit eine bestimmte Geschwindigkeit erreicht wird.
+
+In der internen Spielschleife werden erst alle ImageSprites animiert, dann alle TextSprites und dann eine ggf. vorhandene TileMap. Danach wird eine Methode `gameloop()` aufgerufen, die standartmäßig erstmal nichts macht, aber im Spiel überschrieben werden kann, z.B. um das aktuelle Wetter im Spiel auszurechnen (wie die Methode `bestimmeAktuellesWetter` aussieht, bleibt dabei euerer Fantasie überlassen):
 
 [source, java]
 ----
@@ -46,7 +48,7 @@ public void gameLoop(long gesamtZeit, long deltaZeit) {
 
 Am Schluss werden alle Sprites noch auf gegenseitige Kollisionen überprüft.
 
-Jeder Sprite hat nun noch seine eigene Gameloop-Methode, in die eine oder mehrere Lambda-Funktionen eingehangen werden können. Den Lambda-Dunktionen wird zusätzlich zu den beiden Zeit-Werten noch eine Referenz auf den Sprite übergeben. Im Beispiel wird die Bewegung einer Rakete über die Spielschleife der Rakete gesteuert:
+Jeder Sprite hat nun noch seine eigene Gameloop-Methode, in die eine oder mehrere Lambda-Funktionen eingehangen werden können. Den Lambda-Funktionen wird zusätzlich zu den beiden Zeit-Werten noch eine Referenz auf den Sprite übergeben. Im Beispiel wird die Bewegung einer Rakete über die Spielschleife der Rakete gesteuert:
 
 [source, java]
 ----
