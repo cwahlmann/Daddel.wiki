@@ -1,3 +1,8 @@
+* [Alles ist EINE Klasse - muss aber nicht](https://github.com/cwahlmann/Daddel/wiki/Architektur#alles-ist-eine-klasse---muss-aber-nicht)
+* [Bauen und Konstruieren: fluent API](https://github.com/cwahlmann/Daddel/wiki/Architektur#bauen-und-konstruieren-fluent-api]
+* [Funktionale Programmierung: Lambdas](https://github.com/cwahlmann/Daddel/wiki/Architektur#funktionale-programmierung-lambdas)
+* [sinnvolle Defaultwerte: Konvention über Konfiguration](https://github.com/cwahlmann/Daddel/wiki/Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration)
+
 == Alles ist EINE Klasse - muss aber nicht
 
 In Java gilt der Grundsatz: "alles ist eine Klasse".
@@ -20,6 +25,7 @@ public class Losdaddeln extends Daddel {
 Natürlich ist man nicht darauf beschränkt. Der erfahrene Java-Nerd mag sich munter austoben und mit Bergen von Klassen jonglieren, dass es nur so eine Freude ist. Muss er aber nicht.
 
 == Bauen und Konstruieren: fluent API
+
 Wenn man in Java eine neues Objekt erzeugen möchte, sagen wir mal, einen ImageSprite, dann geht das Klassischerweise mit dem "new"-Operator:
 
 [source, java]
