@@ -1,0 +1,29 @@
+== Architektur
+
+* Alles ist *EINE* Klasse :smirk: - muss aber nicht
+* Bauen und Konstruieren: fluent API
+* Funktionale Programmierung: Lambdas
+* sinnvolle (?!) Defaultwerte: Konvention über Konfiguration
+
+== Spiel-Mechanik
+
+* Frames und Spielschleife
+* Lebensphasen
+* Spielraster und Einheiten
+* Aktion und Reaktion
+
+== Elemente
+
+* Sprites und Partikel
+* Partikelschwärme
+* ImageSprites
+* TextSprites
+* Sounds
+* Spielschleifen und Animationen
+
+== Ereignisse
+
+* Tastaturereignisse
+* Kollisionen
+* Lebenszyklus von Partikeln
+* Spielphasen
