@@ -24,42 +24,56 @@ Wenn man in Java eine neues Objekt erzeugen möchte, sagen wir mal, einen ImageS
 
 [source, java]
 ----
-ImageSprite sprite = new ImageSprite( transformation, type, maxSize, imagefiles);
+ImageSprite meinSprite = new ImageSprite( transformation, type, maxSize, imagefiles);
 ----
 
 So weit so gut. Nun ist es so, dass zumeist noch andere Eigenschaften gesetzt sein möchten, wie zum Beispiel die Position, der Kollisionsradius und die Drehrichtung:
 
 [source, java]
 ----
-ImageSprite sprite = new ImageSprite(transformation, type, maxSize, imagefiles);
-sprite.pos(4,5);
-sprite.r(2);
-sprite.rotation(270);
+ImageSprite meinSprite = new ImageSprite(transformation, type, maxSize, imagefiles);
+sprite.setPos(4,5);
+sprite.setR(2);
+sprite.serRotation(270);
 ----
 
 Zuletzt muss der Sprite noch dem Screen-Objekt der Daddel-API bekannt gemacht werden. Das sähe dann insgesamt so aus:
 
 [source, java]
 ----
-ImageSprite sprite = new ImageSprite(transformation, type, maxSize, imagefiles);
-sprite.pos(4,5);
-sprite.r(2);
-sprite.rotation(270);
+ImageSprite meinSprite = new ImageSprite(transformation, type, maxSize, imagefiles);
+sprite.setPos(4,5);
+sprite.setR(2);
+sprite.serRotation(270);
 getScreen().addSprite(sprite);
 ----
 
 Umständlich, oder? Die Referenz muss extra in eine eigene Variable geschrieben werden, und dann muss ich vier mal darauf zugreifen, bis ich endlich fertig bin.
 
-In Daddel geht das zum Glück auch anders. Die API stellt eine Funktion zum Erzeugen eines Sprites zur Verfügung, der dann automatisch an Screen angebunden wird. Zudem können zusätzlichen Eigenschaften in .-Notation direkt am erzeugten Sprite definiert werden. Aus einem Fünzeiler wird dann ein Einzeiler:
+In Daddel geht das zum Glück auch anders. Die API stellt eine Funktion zum Erzeugen eines Sprites zur Verfügung, der dann automatisch an Screen angebunden wird. 
+Die Setter-Methoden werden des "Set" beraubt (das ist nur unnötiger Klumpatsch). Zusätzlich geben sie eine Referenz auf das Objekt (hier: den Sprite) zurück, sodass der nächste Setter sofort angehangen werden kann.
+Aus einem Fünzeiler wird dann ein Einzeiler:
 
 [source, java]
 ----
 sprite(type, maxSize, imagefiles).pos(4, 5).r(2).rotation(270);
 ----
 
-Sollte es doch nötig sein, 
+Sollte es doch nötig sein, sich für später eine Referenz auf den Sprite zu merken, dann geht das auch. Der letzte Setter ".rotation(270)" gibt ja die Referenz auf den Sprite zurück:
+
+[source, java]
+----
+ImageSprite meinSprite = sprite(type, maxSize, imagefiles).pos(4, 5).r(2).rotation(270);
+----
+
+Ohne Parameter erhält man über die gleichen Methoden den aktuelle Wert der Eigenschaft:
+
+[source, java]
+----
+double aktuelleRotation = meinSprite.rotation(270);
+----
 
 == Funktionale Programmierung: Lambdas
 
-== sinnvolle (?!) Defaultwerte: Konvention über Konfiguration
+== sinnvolle Defaultwerte: Konvention über Konfiguration
 
