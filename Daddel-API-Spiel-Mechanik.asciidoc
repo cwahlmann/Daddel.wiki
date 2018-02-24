@@ -6,6 +6,59 @@
 
 == Frames und Spielschleife
 
+Ein Spiel ist so eine Art Film, der auf dem Computermonitor abläuft. Daddel arbeitet dabei mit ca. 60 Bildern pro Sekunde, man spricht auch von 60 frames per second (fps). Dabei verändert sich das Bild von Frame zu Frame, was wir dann als Bewegung wahrnehmen.
+
+Klassischerweise werden Spiele in einer Spielschleife programmiert. In jedem Schleifendurchlauf werden Eingabe, Spiellogik und Anzeige ausgewertet, gerechnet und aktualisiert:
+
+[source, java]
+----
+while (running) {
+    checkKeys();
+    calculateMoves();
+    refreshScreen();
+}
+----
+
+Den Teil `while(running)` übernimmt hierbei Daddel. Außerdem übernimmt Daddel die Hauptspielschleife selbst und delegiert hier und da an selbstdefinierte Methoden, mit denen unser Spiel die Spiellogik etc. festlegen kann.
+Die interne Spielschleife sieht bei Daddel so aus:
+
+[source, java]
+----
+private void basicGameLoop(long gesamtZeit, long deltaZeit) {
+    runSprites(deltaZeit);
+    runTexts(deltaZeit);
+    runTileMap(deltaZeit);
+    gameLoop(gesamtZeit, deltaZeit);
+    checkCollisions();
+}
+----
+
+Wie zu sehen ist, werden erst alle Sprites animiert, dann alle TextSprites und dann eine ggf. vorhandene TileMap. Danach wird eine Methode gameloop() aufgerufen, die standartmäßig erstmal nichts macht, aber im Spiel überschrieben werden kann. 
+
+[source, java]
+----
+@Override
+public void gameLoop(long gesamtZeit, long deltaZeit) {
+    bestimmeAktuellesWetter(gesamtZeit);
+}
+----
+
+Am Schluss werden alle Sprites noch auf gegenseitige Kollisionen überprüft.
+
+Jeder Sprite hat nun noch seine eigene Gameloop-Methode, in die eine oder mehrere Lamda-Funktionen eingehangen werden können.
+
+[source, java]
+----
+// erzeuge die Rakete
+rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM) //
+    .pos(0,0) //
+    // In der Spielschleife der Rakete wird diese bewegt
+    .gameLoop((me, totaltime, deltatime) -> {
+	double strecke = strecke(deltatime, 2.5);
+            bewegeRakete(strecke);
+        });
+----
+
 == Lebensphasen
 
 == Spielraster und Einheiten
