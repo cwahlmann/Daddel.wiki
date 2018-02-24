@@ -3,5 +3,5 @@
 Wenn du direkt loslegen möchtest, dann bist du hier richtig: https://github.com/cwahlmann/Daddel#daddel-api-ins-projekt-einbinden[Losdaddeln]
 
 Hier findest du eine Dokumentation aller wichtigen Elemente der Daddel-API zum Nachschlagen:
-https://github.com/cwahlmann/Daddel/wiki/Dokumentation-Daddel-API[Dokumentation-Daddel-API]
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API[Daddel-API]
 
