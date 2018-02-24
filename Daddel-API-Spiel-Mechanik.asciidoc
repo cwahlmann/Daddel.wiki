@@ -4,6 +4,39 @@
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#aktion-und-reaktion[Aktion und Reaktion]
 
+== Spielstart und Spielende
+
+Ein mit Daddel geschriebenes Spiel muss diese Struktur haben:
+
+[source, java]
+----
+import de.dreierschach.daddel.Daddel;
+
+public class MeinSpiel extends Daddel {
+    @Override
+    public void initGame() {
+        ...
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+----
+
+Die Statische main-Methode wird benötigt, um das Spiel überhaupt starten zu können.
+Beim Initialisieren wird auch die Methode `initGame()` aufgerufen. Hier wird alles erledigt, was für das Spiel benötigt wird.
+
+Soll das Spiel beendet werden, kann die Methode `exit()` aufgerufen werden.
+
+[source, java]
+----
+public void spielBeenden() {
+    ...
+    exit();
+}
+----
+
 == Frames und Spielschleife
 
 Ein Spiel ist so eine Art Film, der auf dem Computermonitor abläuft. Daddel arbeitet dabei mit ca. 60 Bildern pro Sekunde, man spricht auch von 60 frames per second (fps). Dabei verändert sich das Bild von Frame zu Frame, was wir dann als Bewegung wahrnehmen.
