@@ -5,7 +5,7 @@
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
 
-*https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[Spiel-Mechanik]
+*https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[Spiel-Mechanik]*
 
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#frames-und-spielschleife[Frames und Spielschleife]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#lebensphasen[Lebensphasen]
