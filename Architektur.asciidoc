@@ -1,3 +1,5 @@
+== Alles ist eine Klasse   muss aber nicht
+
 In Java gilt der Grundsatz: "alles ist eine Klasse".
 Es gibt also nicht, wie in anderen Sprachen, Quellcode-Dateien, die nur Funktionen oder Variablendefinitionen beinhalten.
 
