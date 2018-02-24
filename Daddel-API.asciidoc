@@ -1,4 +1,4 @@
-*Architektur*
+*https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[Architektur]*
 
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse---muss-aber-nicht[Alles ist EINE Klasse - muss aber nicht]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#bauen-und-konstruieren-fluent-api[Bauen und Konstruieren: fluent API]
@@ -12,7 +12,7 @@
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#aktion-und-reaktion[Aktion und Reaktion]
 
-*Elemente*
+*https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[Elemente]*
 
 * Sprites und Partikel
 * Partikelschwärme
