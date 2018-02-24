@@ -3,6 +3,8 @@
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API[ZURÜCK]
+
 == Alles ist EINE Klasse - muss aber nicht
 
 In Java gilt der Grundsatz: "alles ist eine Klasse".
@@ -23,6 +25,8 @@ public class Losdaddeln extends Daddel {
 ----
 
 Natürlich ist man nicht darauf beschränkt. Der erfahrene Java-Nerd mag sich munter austoben und mit Bergen von Klassen jonglieren, dass es nur so eine Freude ist. Muss er aber nicht.
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
 
 == Bauen und Konstruieren: fluent API
 
@@ -79,6 +83,8 @@ Ohne Parameter erhält man über die gleichen Methoden den aktuellen Wert der Ei
 double aktuelleRotation = meinSprite.rotation(); // ergibt 270
 ----
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
+
 == sinnvolle Defaultwerte: Konvention über Konfiguration
 
 Beim Programmieren will ich möglichst wenig unsinniges Zeug in meinem Code haben. Dann bleibt der Übersichtlich, und ich finde mich gut darin zurecht.
@@ -100,6 +106,8 @@ reicht auch:
 ----
 sprite(type, 6, Gfx.ROCKET).r(2);
 ----
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
 
 == Funktionale Programmierung: Lambdas
 
