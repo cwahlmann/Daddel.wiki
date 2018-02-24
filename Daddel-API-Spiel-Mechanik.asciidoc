@@ -1,8 +1,8 @@
 
-* [Frames und Spielschleife]
-* [Lebensphasen]
-* [Spielraster und Einheiten]
-* [Aktion und Reaktion]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#frames-und-spielschleife[Frames und Spielschleife]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#lebensphasen[Lebensphasen]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#aktion-und-reaktion[Aktion und Reaktion]
 
 == Frames und Spielschleife
 
