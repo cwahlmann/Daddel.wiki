@@ -1,5 +1,5 @@
-* [Alles ist EINE Klasse - muss aber nicht, https://github.com/cwahlmann/Daddel/wiki/Architektur#alles-ist-eine-klasse---muss-aber-nicht]
-* [Bauen und Konstruieren: fluent API](https://github.com/cwahlmann/Daddel/wiki/Architektur#bauen-und-konstruieren-fluent-api]
+* Alles ist EINE Klasse - muss aber nicht[https://github.com/cwahlmann/Daddel/wiki/Architektur#alles-ist-eine-klasse---muss-aber-nicht]
+* Bauen und Konstruieren: fluent API[https://github.com/cwahlmann/Daddel/wiki/Architektur#bauen-und-konstruieren-fluent-api]
 * [Funktionale Programmierung: Lambdas](https://github.com/cwahlmann/Daddel/wiki/Architektur#funktionale-programmierung-lambdas)
 * [sinnvolle Defaultwerte: Konvention über Konfiguration](https://github.com/cwahlmann/Daddel/wiki/Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration)
 
