@@ -66,11 +66,11 @@ Sollte es doch nötig sein, sich für später eine Referenz auf den Sprite zu me
 ImageSprite meinSprite = sprite(type, maxSize, imagefiles).pos(4, 5).r(2).rotation(270);
 ----
 
-Ohne Parameter erhält man über die gleichen Methoden den aktuelle Wert der Eigenschaft:
+Ohne Parameter erhält man über die gleichen Methoden den aktuellen Wert der Eigenschaft:
 
 [source, java]
 ----
-double aktuelleRotation = meinSprite.rotation(270);
+double aktuelleRotation = meinSprite.rotation(); // ergibt 270
 ----
 
 == Funktionale Programmierung: Lambdas
