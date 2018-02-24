@@ -28,11 +28,13 @@ Ein Sprite hat eine Reihe von Eigenschaften:
 |*Laufrichtung "direction"*
 |mit der Methode move(Strecke) wird der Sprite in diese Richtung bewegt.
 |`meinSprite.direction(219)`
-
-|*Kollisionslistener*
-|eine Lamda-Funktion, die aufgerufen wird, wenn der Sprite mit einem anderen zusammenstößt.
-|`meinSprite.collision( (me, other) -> other.kill() );`
 |===
+
+Konkret gibt es zwei Sorten von Sprites: 
+
+*ImageSprites*: diese werden als Bild angezeigt
+
+*TextSprites": diese werden als frei wählbarer Text angezeigt
 
 Ein *Partikel* ist eine spezielle Form von Sprite, dessen Aussehen, Position und Lebenszyklus automatisch verwaltet wird.
 
