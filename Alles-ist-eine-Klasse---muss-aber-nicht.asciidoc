@@ -1,7 +1,7 @@
 In Java gilt der Grundsatz: "alles ist eine Klasse".
 Es gibt also nicht, wie in anderen Sprachen, Quellcode-Dateien, die nur Funktionen oder Variablendefinitionen beinhalten.
 
-Daddel ist Java, also gilt der Grundsatz ebenso. Daddel ist allerdings so entworfen, dass ein in Daddel geschriebenes Spiel aus nur einer Klasse bestehen muss. Es geht auch mehr, muss aber nicht.
+Daddel ist Java, also gilt der Grundsatz ebenso. Daddel ist allerdings so entworfen, dass ein in Daddel geschriebenes Spiel aus nur einer Klasse bestehen braucht.
 
 Dazu erbt die eine Klasse von der Klasse Daddel, und hat nun alles, was sie braucht:
 
