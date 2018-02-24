@@ -30,11 +30,7 @@ Ein Sprite hat eine Reihe von Eigenschaften:
 |`meinSprite.direction(219)`
 |===
 
-Konkret gibt es zwei Sorten von Sprites: 
-
-*ImageSprites*: diese werden als Bild angezeigt
-
-*TextSprites": diese werden als frei wählbarer Text angezeigt
+Konkret gibt es zwei Sorten von Sprites: ImageSprites und TextSprites
 
 Ein *Partikel* ist eine spezielle Form von Sprite, dessen Aussehen, Position und Lebenszyklus automatisch verwaltet wird.
 
