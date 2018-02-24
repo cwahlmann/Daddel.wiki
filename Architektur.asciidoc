@@ -80,6 +80,97 @@ double aktuelleRotation = meinSprite.rotation(); // ergibt 270
 ----
 
 == Funktionale Programmierung: Lambdas
+Um auf Ereignisse reagieren zu können, ist es oft nötig, eine Funktion an Daddel zu übergeben, die dann zur richtigen Zeit ausgeführt wird. Z.B. wenn zwei Sprites aufeinandertreffen. In Java wird das klassischerweise über sogenannte "Listener" realisiert, die ein Interface implementieren:
 
+.Listener-Interface für Kollisionen
+[source, java]
+----
+public interface CollisionListener {
+    void onCollision(Sprite me, Sprite other);
+}
+----
+
+.Konkreter Kollisions-Listener
+[source, java]
+----
+public class MeinKollisionsListener implements CollisionListener {
+    @Override
+    void onCollision(Sprite me, Sprite other) {
+        other.kill();
+    }
+}
+----
+
+Jetzt muss ich meinen konkreten Listener noch ins Spiel einbauen:
+
+[source, java]
+----
+public class Losdaddeln extends Daddel {
+    public void listenerEinbauen() {
+        CollisionListener meinListener = new MeinKollisionsListener();
+        meinSprite.collision(meinListener);
+    }
+}
+----
+
+Wenn man einen Listener nur einmal braucht, kann man auch anonyme Klassen nutzen:
+
+[source, java]
+----
+public class Losdaddeln extends Daddel {
+    public void listenerEinbauen() {
+        meinSprite.collision(new CollisionListener() {
+            @Override
+            void onCollision(Sprite me, Sprite other) {
+                other.kill();
+            }
+        });
+    }
+}
+----
+
+Das ist auch noch nicht so schön. Deshalb wurden mit Java 8 Lambda-Ausdrücke eingeführt, mit denen sich das Ganze sehr viel eleganter formulieren lässt:
+
+[source, java]
+----
+public class Losdaddeln extends Daddel {
+    public void listenerEinbauen() {
+        meinSprite.collision((me, other) -> other.kill());
+    }
+}
+----
+
+Wenn der Listener mehr als einen Befehl ausführen soll, müssen geschweifte Klammern genutzt werden.
+
+[source, java]
+----
+public class Losdaddeln extends Daddel {
+    public void listenerEinbauen() {
+        meinSprite.collision((me, other) -> {
+            other.kill());
+            me.kill();
+            ...
+        });
+    }
+}
+----
+
+Oder die Befehle werden in eine eigene Methode ausgelagert:
+
+[source, java]
+----
+public class Losdaddeln extends Daddel {
+    public void listenerEinbauen() {
+        meinSprite.collision((me, other) -> bumm());
+    }
+
+    public void bumm(Sprite me, Sprite other) {
+        other.kill());
+        me.kill();
+        ...
+    }
+}
+----
+ 
 == sinnvolle Defaultwerte: Konvention über Konfiguration
 
