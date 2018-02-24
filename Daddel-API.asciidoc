@@ -1,6 +1,6 @@
 *https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[Architektur]*
 
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse---muss-aber-nicht[Alles ist EINE Klasse - muss aber nicht]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse[Alles ist EINE Klasse]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#bauen-und-konstruieren-fluent-api[Bauen und Konstruieren: fluent API]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
