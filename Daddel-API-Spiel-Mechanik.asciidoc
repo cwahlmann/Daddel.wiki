@@ -4,6 +4,8 @@
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#aktion-und-reaktion[Aktion und Reaktion]
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API[ZURÜCK]
+
 == Spielstart und Spielende
 
 Ein mit Daddel geschriebenes Spiel muss diese Struktur haben:
