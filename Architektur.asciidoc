@@ -87,9 +87,18 @@ Es macht also Sinn, dass man beim Erzeugen von Objekten nur die Eigenschaften fe
 
 Ebenso sollten die Werte, die beim Erzeugen eines Objekts gefordert sind (also im Konstruktor angegeben werden müssen), nur die Werte sein, bei denen ein Default-Wert nicht sinnvoll definiert sein kann.
 
+statt: 
+
 [source, java]
 ----
-ImageSprite meinSprite = sprite(type, 6, Gfx.ROCKET).r(2);
+sprite(type, 6, Gfx.ROCKET).alpha(1.0).collision((me, other) -> {}).debug(false).direction(0).pos(0,0).r(2).rotation(0).showPosOnDebug(false);
+----
+
+reicht auch:
+
+[source, java]
+----
+sprite(type, 6, Gfx.ROCKET).r(2);
 ----
 
 == Funktionale Programmierung: Lambdas
