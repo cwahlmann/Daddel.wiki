@@ -7,8 +7,7 @@ image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/sprite.png[S
 Ein Sprite hat eine Reihe von Eigenschaften:
 
 |===
-|*Position "pos"*
-|die Position des Sprite (Mittelpunkt) auf dem Spielraster
+|*Position "pos"*|die Position des Sprite (Mittelpunkt) auf dem Spielraster
 
 |*Größe*
 |eine Bildgröße in Spielraster-Punkten
