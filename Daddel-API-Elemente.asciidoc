@@ -34,7 +34,7 @@ Konkret gibt es zwei Sorten von Sprites: ImageSprites und TextSprites
 
 Ein *Partikel* ist eine spezielle Form von Sprite, dessen Aussehen, Position und Lebenszyklus automatisch verwaltet wird. Ein Partikel kann zum Beispiel gut für Laserstrahlen oder Explosionen verwendet werden.
 
-image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/partikel.png[Partikel]
+image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/partikel.jpg[Partikel]
 
 == Partikelschwärme
 
