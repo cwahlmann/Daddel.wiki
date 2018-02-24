@@ -1,3 +1,5 @@
+Daddel tritt mit dem Anspruch an, eine echte Erleichterung zu sein, wenn man als junger Mensch Java lernen möchte, oder es einem jungen Menschen beibringen möchte. Damit die zugehörige Daddel-API leicht bekömmlich sei :milk_glass: , und ein stolperfreies Codingerlebnis im Hoch- und Tiefflug :dragon: ermögliche, wurden ein paar Design-Entscheidungen getroffen und umgesetzt.
+
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse---muss-aber-nicht[Alles ist EINE Klasse - muss aber nicht]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#bauen-und-konstruieren-fluent-api[Bauen und Konstruieren: fluent API]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
