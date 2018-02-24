@@ -32,7 +32,7 @@ https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
 
 == Bauen und Konstruieren: fluent API
 
-Wenn man in Java eine neues Objekt erzeugen möchte, sagen wir mal, einen ImageSprite, dann geht das Klassischerweise mit dem "new"-Operator:
+Wenn man in Java eine neues Objekt erzeugen möchte, sagen wir mal, einen ImageSprite, dann geht das klassischerweise mit dem "new"-Operator:
 
 [source, java]
 ----
@@ -46,7 +46,7 @@ So weit so gut. Nun ist es so, dass zumeist noch andere Eigenschaften gesetzt se
 ImageSprite meinSprite = new ImageSprite(transformation, type, maxSize, imagefiles);
 sprite.setPos(4,5);
 sprite.setR(2);
-sprite.serRotation(270);
+sprite.setRotation(270);
 ----
 
 Zuletzt muss der Sprite noch dem Screen-Objekt der Daddel-API bekannt gemacht werden. Das sähe dann insgesamt so aus:
@@ -56,7 +56,7 @@ Zuletzt muss der Sprite noch dem Screen-Objekt der Daddel-API bekannt gemacht we
 ImageSprite meinSprite = new ImageSprite(transformation, type, maxSize, imagefiles);
 sprite.setPos(4,5);
 sprite.setR(2);
-sprite.serRotation(270);
+sprite.setRotation(270);
 getScreen().addSprite(sprite);
 ----
 
