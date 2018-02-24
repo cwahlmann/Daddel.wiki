@@ -1,4 +1,4 @@
-
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielstart-und-spielende[Spielstart und Spielende]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#frames-und-spielschleife[Frames und Spielschleife]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#lebensphasen[Lebensphasen]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
