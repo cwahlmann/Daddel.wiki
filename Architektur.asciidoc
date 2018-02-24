@@ -184,7 +184,7 @@ Oder die Befehle werden in eine eigene Methode ausgelagert:
 ----
 public class Losdaddeln extends Daddel {
     public void listenerEinbauen() {
-        meinSprite.collision((me, other) -> bumm());
+        meinSprite.collision((me, other) -> bumm(me, other));
     }
 
     public void bumm(Sprite me, Sprite other) {
