@@ -7,22 +7,19 @@ image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/sprite.png[S
 Ein Sprite hat eine Reihe von Eigenschaften:
 
 |===
-
-|Eigenschaft | Beschreibung
-
-|*Position "pos":*
+|*Position "pos"*
 |die Position des Sprite (Mittelpunkt) auf dem Spielraster
 
-|*Größe:*
+|*Größe*
 |eine Bildgröße in Spielraster-Punkten
 
-|*Radius "r":*
+|*Radius "r"*
 |der Radius des Kreises in Spielrasterpunkten (default: Größe / 2); dieser wird für die Kollisionskontrolle genutzt: zwei Sprites treffen sich, wenn sich ihre Kreise schneiden.
 
-|*Drehrichtung "rotation":*
+|*Drehrichtung "rotation"*
 |der Sprite wird um diesen Wert gedreht angezeigt (gegen den Uhrzeigersinn)
 
-|*Laufrichtung "direction":*
+|*Laufrichtung "direction"*
 |mit der Methode move(Strecke) wird der Sprite in diese Richtung bewegt.
 |===
 
