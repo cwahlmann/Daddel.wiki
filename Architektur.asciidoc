@@ -1,7 +1,7 @@
 * https://github.com/cwahlmann/Daddel/wiki/Architektur#alles-ist-eine-klasse---muss-aber-nicht[Alles ist EINE Klasse - muss aber nicht]
 * https://github.com/cwahlmann/Daddel/wiki/Architektur#bauen-und-konstruieren-fluent-api[Bauen und Konstruieren: fluent API]
-* https://github.com/cwahlmann/Daddel/wiki/Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
 * https://github.com/cwahlmann/Daddel/wiki/Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
+* https://github.com/cwahlmann/Daddel/wiki/Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
 
 == Alles ist EINE Klasse - muss aber nicht
 
@@ -79,7 +79,21 @@ Ohne Parameter erhält man über die gleichen Methoden den aktuellen Wert der Ei
 double aktuelleRotation = meinSprite.rotation(); // ergibt 270
 ----
 
+== sinnvolle Defaultwerte: Konvention über Konfiguration
+
+Beim Programmieren will ich möglichst wenig unsinniges Zeug in meinem Code haben. Dann bleibt der Übersichtlich, und ich finde mich gut darin zurecht.
+
+Es macht also Sinn, dass man beim Erzeugen von Objekten nur die Eigenschaften festlegen müssen, die vom Standart abweichen. Der Radius eines Sprites entspricht beispielsweise standartmäßig der halben maximalen Größe des Sprites. Nur wenn ich das anders haben will, muss ich etwas tun.
+
+Ebenso sollten die Werte, die beim Erzeugen eines Objekts gefordert sind (also im Konstruktor angegeben werden müssen), nur die Werte sein, bei denen ein Default-Wert nicht sinnvoll definiert sein kann.
+
+[source, java]
+----
+ImageSprite meinSprite = sprite(type, 6, Gfx.ROCKET).r(2);
+----
+
 == Funktionale Programmierung: Lambdas
+
 Um auf Ereignisse reagieren zu können, ist es oft nötig, eine Funktion an Daddel zu übergeben, die dann zur richtigen Zeit ausgeführt wird. Z.B. wenn zwei Sprites aufeinandertreffen. In Java wird das klassischerweise über sogenannte "Listener" realisiert, die ein Interface implementieren:
 
 .Listener-Interface für Kollisionen
@@ -171,6 +185,4 @@ public class Losdaddeln extends Daddel {
     }
 }
 ----
- 
-== sinnvolle Defaultwerte: Konvention über Konfiguration
 
