@@ -31,7 +31,7 @@ Ein Sprite hat eine Reihe von Eigenschaften:
 
 |*Kollisionslistener*
 |eine Lamda-Funktion, die aufgerufen wird, wenn der Sprite mit einem anderen zusammenstößt.
-|`meinSprite.collision\(\(me, other) -> other.kill(\)\);`
+|`meinSprite.collision( (me, other) -> other.kill() );`
 |===
 
 Ein *Partikel* ist eine spezielle Form von Sprite, dessen Aussehen, Position und Lebenszyklus automatisch verwaltet wird.
