@@ -69,53 +69,53 @@ rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM) //
 
 |Title
 |
-|Daddel toTitle(() -> {...})
-|void toTitle()
+|`Daddel toTitle( () -> {...} )`
+|`void toTitle()`
 
 |Intro
 |
-|Daddel toIntro(() -> {...})
-|void toIntro()
+|`Daddel toIntro( () -> {...} )`
+|`void toIntro()`
 
 |Menu
 |
-|Daddel toMenu(() -> {...})
-|void toMenu()
+|`Daddel toMenu( () -> {...}  )`
+|`void toMenu()`
 
 |Setup
 |
-|Daddel toSetup(() -> {...})
-|void toSetup()
+|`Daddel toSetup( () -> {...} )`
+|`void toSetup()`
 
 |LevelIntro
 |
-|Daddel toLevelIntro(() -> {...})
-|void toLevelIntro()
+|`Daddel toLevelIntro( () -> {...} )`
+|`void toLevelIntro()`
 
 |Level
 |
-|Daddel toLevel(() -> {...})
-|void toLevel()
+|`Daddel toLevel( () -> {...} )`
+|`void toLevel()`
 
 |GameOver
 |
-|Daddel toGameOver(() -> {...})
-|void toGameOver()
+|`Daddel toGameOver( () -> {...} )`
+|`void toGameOver()`
 
 |WinGame
 |
-|Daddel toWinGame(() -> {...})
-|void toWinGame()
+|`Daddel toWinGame( () -> {...} )`
+|`void toWinGame()`
 
 |Credits
 |
-|Daddel toCredits(() -> {...})
-|void toCredits()
+|`Daddel toCredits( () -> {...} )`
+|`void toCredits()`
 
 |Highscore
 |
-|Daddel toHighscore(() -> {...})
-|void toHighscore()
+|`Daddel toHighscore( () -> {...} )`
+|`void toHighscore()`
 |===
 
 == Spielraster und Einheiten
