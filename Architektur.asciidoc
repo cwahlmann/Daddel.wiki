@@ -7,7 +7,7 @@ Daddel ist Java, also gilt der Grundsatz ebenso. Daddel ist allerdings so entwor
 
 Dazu erbt die eine Klasse von der Klasse Daddel, und hat nun alles, was sie braucht:
 
-.Losdaddeln.java
+Losdaddel.java
 [source, java]
 ----
 import de.dreierschach.daddel.Daddel;
@@ -22,7 +22,6 @@ Natürlich ist man nicht darauf beschränkt. Der erfahrene Java-Nerd mag sich mu
 == Bauen und Konstruieren: fluent API
 Wenn man in Java eine neues Objekt erzeugen möchte, sagen wir mal, einen ImageSprite, dann geht das Klassischerweise mit dem "new"-Operator:
 
-.neues Objekt mit new
 [source, java]
 ----
 ImageSprite sprite = new ImageSprite( transformation, type, maxSize, imagefiles);
@@ -30,7 +29,6 @@ ImageSprite sprite = new ImageSprite( transformation, type, maxSize, imagefiles)
 
 So weit so gut. Nun ist es so, dass zumeist noch andere Eigenschaften gesetzt sein möchten, wie zum Beispiel die Position, der Kollisionsradius und die Drehrichtung:
 
-.weitere Eigenschaften
 [source, java]
 ----
 ImageSprite sprite = new ImageSprite(transformation, type, maxSize, imagefiles);
@@ -41,7 +39,6 @@ sprite.rotation(270);
 
 Zuletzt muss der Sprite noch dem Screen-Objekt der Daddel-API bekannt gemacht werden. Das sähe dann insgesamt so aus:
 
-.neuer Sprite, Eigenschaften und Bekanntmachen
 [source, java]
 ----
 ImageSprite sprite = new ImageSprite(transformation, type, maxSize, imagefiles);
@@ -55,7 +52,6 @@ Umständlich, oder? Die Referenz muss extra in eine eigene Variable geschrieben 
 
 In Daddel geht das zum Glück auch anders. Die API stellt eine Funktion zum Erzeugen eines Sprites zur Verfügung, der dann automatisch an Screen angebunden wird. Zudem können zusätzlichen Eigenschaften in .-Notation direkt am erzeugten Sprite definiert werden. Aus einem Fünzeiler wird dann ein Einzeiler:
 
-.in Fluent-Notation
 [source, java]
 ----
 sprite(type, maxSize, imagefiles).pos(4, 5).r(2).rotation(270);
