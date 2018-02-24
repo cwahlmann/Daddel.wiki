@@ -1,4 +1,4 @@
-Willkommen zum Daddel Wiki!
+== Willkommen zum Daddel Wiki!
 
 Wenn du direkt loslegen möchtest, dann bist du hier richtig: [Losdaddeln](https://github.com/cwahlmann/Daddel#daddel-api-ins-projekt-einbinden)
 
