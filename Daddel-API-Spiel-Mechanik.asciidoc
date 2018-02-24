@@ -39,6 +39,8 @@ public void spielBeenden() {
 }
 ----
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+
 == Frames und Spielschleife
 
 Ein Spiel ist so eine Art Film, der auf dem Computermonitor abläuft. Daddel arbeitet dabei mit ca. 60 Bildern pro Sekunde, man spricht auch von 60 frames per second (fps). Dabei verändert sich das Bild von Frame zu Frame, was wir dann als Bewegung wahrnehmen.
@@ -96,6 +98,8 @@ rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM) //
         bewegeRakete(strecke);
     });
 ----
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
 
 == Lebensphasen
 
@@ -180,8 +184,13 @@ private void startTitel() {
     key(KeyCode.ENTER, (keycode) -> toLevel());
 }
 ----
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
  
 == Spielraster und Einheiten
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+
 == Aktion und Reaktion
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
