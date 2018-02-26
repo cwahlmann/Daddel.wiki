@@ -1,0 +1,48 @@
+== Sprites, Partikel und Partikelschwärme
+
+=== Sprite
+
+Ein Sprite ist ein bewegliches Bild, das auf dem Spielfeld angezeigt wird. Hier z.B. ein ImageSprite "Marsipolinchen":
+
+image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/sprite.png[Sprite]
+
+Ein Sprite hat eine Reihe von Eigenschaften:
+
+|===
+|*Eigenschaft*|*Beschreibung*
+
+|*Größe*
+|eine Bildgröße in Spielraster-Punkten
+
+|*Position (pos)*
+|Die Position des Sprite (Mittelpunkt) auf dem Spielraster
+
+|*Radius (r)*
+|Der Radius des Kreises in Spielrasterpunkten (default: Größe / 2); dieser wird für die Kollisionskontrolle genutzt: zwei Sprites treffen sich, wenn sich ihre Kreise schneiden.
+
+|*Drehrichtung (rotation)*
+|Der Sprite wird um diesen Wert gedreht angezeigt (gegen den Uhrzeigersinn).
+
+|*Laufrichtung (direction)*
+|Mit der move-Methode wird der Sprite in diese Richtung bewegt.
+|===
+
+Konkret gibt es zwei Sorten von Sprites: ImageSprites und TextSprites
+
+=== Partikel
+
+Ein Partikel ist eine spezielle Form von Sprite, dessen Aussehen, Position und Lebenszyklus automatisch verwaltet wird. Er  kann zum Beispiel gut für Laserstrahlen oder Explosionen verwendet werden.
+
+image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/partikel.jpg[Partikel]
+
+=== Partikelschwärme
+
+== ImageSprites
+
+== TextSprites
+
+== Sounds
+
+== Spielschleifen und Animationen
+
+

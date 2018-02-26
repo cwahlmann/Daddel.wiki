@@ -1,14 +1,18 @@
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse---muss-aber-nicht[Alles ist EINE Klasse - muss aber nicht]
+Daddel tritt mit dem Anspruch an, eine echte Erleichterung zu sein, wenn man als junger Mensch Java lernen möchte, oder es einem jungen Menschen beibringen möchte. Damit die zugehörige Daddel-API leicht bekömmlich sei :milk_glass: , und ein stolperfreies :man_technologist: :woman_technologist: Coding-Erlebnis im Hoch- und Tiefflug :eagle: ermögliche, wurden ein paar Design-Entscheidungen getroffen und umgesetzt.
+
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse[Alles ist EINE Klasse]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#bauen-und-konstruieren-fluent-api[Bauen und Konstruieren: fluent API]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
 
-== Alles ist EINE Klasse - muss aber nicht
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API[ZURÜCK]
+
+== Alles ist EINE Klasse
 
 In Java gilt der Grundsatz: "alles ist eine Klasse".
 Es gibt also nicht, wie in anderen Sprachen, Quellcode-Dateien, die nur Funktionen oder Variablendefinitionen beinhalten.
 
-Daddel ist Java, also gilt der Grundsatz ebenso. Daddel ist allerdings so entworfen, dass ein in Daddel geschriebenes Spiel aus nur einer Klasse bestehen braucht.
+Daddel ist Java, also gilt der Grundsatz ebenso. Daddel ist allerdings so entworfen, dass ein in Daddel geschriebenes Spiel wirklich aus nur *einer* Klasse zu bestehen braucht.
 
 Dazu erbt die eine Klasse von der Klasse Daddel, und hat nun alles, was sie braucht:
 
@@ -24,9 +28,11 @@ public class Losdaddeln extends Daddel {
 
 Natürlich ist man nicht darauf beschränkt. Der erfahrene Java-Nerd mag sich munter austoben und mit Bergen von Klassen jonglieren, dass es nur so eine Freude ist. Muss er aber nicht.
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
+
 == Bauen und Konstruieren: fluent API
 
-Wenn man in Java eine neues Objekt erzeugen möchte, sagen wir mal, einen ImageSprite, dann geht das Klassischerweise mit dem "new"-Operator:
+Wenn man in Java eine neues Objekt erzeugen möchte, sagen wir mal, einen ImageSprite, dann geht das klassischerweise mit dem "new"-Operator:
 
 [source, java]
 ----
@@ -40,7 +46,7 @@ So weit so gut. Nun ist es so, dass zumeist noch andere Eigenschaften gesetzt se
 ImageSprite meinSprite = new ImageSprite(transformation, type, maxSize, imagefiles);
 sprite.setPos(4,5);
 sprite.setR(2);
-sprite.serRotation(270);
+sprite.setRotation(270);
 ----
 
 Zuletzt muss der Sprite noch dem Screen-Objekt der Daddel-API bekannt gemacht werden. Das sähe dann insgesamt so aus:
@@ -50,7 +56,7 @@ Zuletzt muss der Sprite noch dem Screen-Objekt der Daddel-API bekannt gemacht we
 ImageSprite meinSprite = new ImageSprite(transformation, type, maxSize, imagefiles);
 sprite.setPos(4,5);
 sprite.setR(2);
-sprite.serRotation(270);
+sprite.setRotation(270);
 getScreen().addSprite(sprite);
 ----
 
@@ -79,6 +85,8 @@ Ohne Parameter erhält man über die gleichen Methoden den aktuellen Wert der Ei
 double aktuelleRotation = meinSprite.rotation(); // ergibt 270
 ----
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
+
 == sinnvolle Defaultwerte: Konvention über Konfiguration
 
 Beim Programmieren will ich möglichst wenig unsinniges Zeug in meinem Code haben. Dann bleibt der Übersichtlich, und ich finde mich gut darin zurecht.
@@ -100,6 +108,8 @@ reicht auch:
 ----
 sprite(type, 6, Gfx.ROCKET).r(2);
 ----
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
 
 == Funktionale Programmierung: Lambdas
 

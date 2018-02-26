@@ -1,0 +1,196 @@
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielstart-und-spielende[Spielstart und Spielende]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#frames-und-spielschleife[Frames und Spielschleife]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#lebensphasen[Lebensphasen]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#aktion-und-reaktion[Aktion und Reaktion]
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API[ZURÜCK]
+
+== Spielstart und Spielende
+
+Ein mit Daddel geschriebenes Spiel muss diese Struktur haben:
+
+[source, java]
+----
+import de.dreierschach.daddel.Daddel;
+
+public class MeinSpiel extends Daddel {
+    @Override
+    public void initGame() {
+        ...
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+----
+
+Die Statische main-Methode wird benötigt, um das Spiel überhaupt starten zu können.
+Beim Initialisieren wird auch die Methode `initGame()` aufgerufen. Hier wird alles erledigt, was für das Spiel benötigt wird.
+
+Soll das Spiel beendet werden, kann die Methode `exit()` aufgerufen werden.
+
+[source, java]
+----
+public void spielBeenden() {
+    ...
+    exit();
+}
+----
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+
+== Frames und Spielschleife
+
+Ein Spiel ist so eine Art Film, der auf dem Computermonitor abläuft. Daddel arbeitet dabei mit ca. 60 Bildern pro Sekunde, man spricht auch von 60 frames per second (fps). Dabei verändert sich das Bild von Frame zu Frame, was wir dann als Bewegung wahrnehmen.
+
+Klassischerweise werden Spiele in einer Spielschleife programmiert. In jedem Schleifendurchlauf werden Eingabe, Spiellogik und Anzeige ausgewertet, gerechnet und aktualisiert:
+
+[source, java]
+----
+while (running) {
+    checkKeys();
+    calculateMoves();
+    refreshScreen();
+}
+----
+
+Daddel übernimmt die Hauptspielschleife selbst und delegiert hier und da an selbstdefinierte Methoden, mit denen unser Spiel die Spiellogik etc. festlegen kann. Die interne Spielschleife sieht bei Daddel so aus:
+
+[source, java]
+----
+private void basicGameLoop(long gesamtZeit, long deltaZeit) {
+    runSprites(deltaZeit);
+    runTexts(deltaZeit);
+    runTileMap(deltaZeit);
+    gameLoop(gesamtZeit, deltaZeit);
+    checkCollisions();
+}
+----
+
+Dabei fällt auf, dass der Spielschleife zwei Werte übergeben werden: `gesamtZeit` und `deltaZeit`. `gesamtZeit` ist die seit Spielbeginn vergangene Zeit in Millisekunden (ms), und `deltaZeit` die seit dem letzten Frame vergangene Zeit in ms.
+
+Beide Werte werden gebraucht, um Dinge wie z.B. die Strecke auszurechnen, die ein Sprite in diesem Frame zurücklegen muss, damit eine bestimmte Geschwindigkeit erreicht wird.
+
+In der internen Spielschleife werden erst alle ImageSprites animiert, dann alle TextSprites und dann eine ggf. vorhandene TileMap. Danach wird eine Methode `gameloop()` aufgerufen, die standartmäßig erstmal nichts macht, aber im Spiel überschrieben werden kann, z.B. um das aktuelle Wetter im Spiel auszurechnen (wie die Methode `bestimmeAktuellesWetter` aussieht, bleibt dabei euerer Fantasie überlassen):
+
+[source, java]
+----
+@Override
+public void gameLoop(long gesamtZeit, long deltaZeit) {
+    bestimmeAktuellesWetter(gesamtZeit);
+}
+----
+
+Am Schluss werden alle Sprites noch auf gegenseitige Kollisionen überprüft.
+
+Jeder Sprite hat nun noch seine eigene Gameloop-Methode, in die eine oder mehrere Lambda-Funktionen eingehangen werden können. Den Lambda-Funktionen wird zusätzlich zu den beiden Zeit-Werten noch eine Referenz auf den Sprite übergeben. Im Beispiel wird die Bewegung einer Rakete über die Spielschleife der Rakete gesteuert:
+
+[source, java]
+----
+// erzeuge die Rakete
+rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM) //
+    .pos(0,0) //
+    // In der Spielschleife der Rakete wird diese bewegt
+    .gameLoop((me, totaltime, deltatime) -> {
+	double strecke = strecke(deltatime, RAKETE_GESCHWINDIGKEIT);
+        bewegeRakete(strecke);
+    });
+----
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+
+== Lebensphasen
+
+|===
+|Phase | Beschreibung | Programmieren | Starten
+
+|Title
+|
+|`Daddel toTitle( () -> {...} )`
+|`void toTitle()`
+
+|Intro
+|
+|`Daddel toIntro( () -> {...} )`
+|`void toIntro()`
+
+|Menu
+|
+|`Daddel toMenu( () -> {...}  )`
+|`void toMenu()`
+
+|Setup
+|
+|`Daddel toSetup( () -> {...} )`
+|`void toSetup()`
+
+|LevelIntro
+|
+|`Daddel toLevelIntro( () -> {...} )`
+|`void toLevelIntro()`
+
+|Level
+|
+|`Daddel toLevel( () -> {...} )`
+|`void toLevel()`
+
+|GameOver
+|
+|`Daddel toGameOver( () -> {...} )`
+|`void toGameOver()`
+
+|WinGame
+|
+|`Daddel toWinGame( () -> {...} )`
+|`void toWinGame()`
+
+|Credits
+|
+|`Daddel toCredits( () -> {...} )`
+|`void toCredits()`
+
+|Highscore
+|
+|`Daddel toHighscore( () -> {...} )`
+|`void toHighscore()`
+|===
+
+.Beispiel für einen Title-Screen
+[source, java]
+----
+@Override
+public void initGame() {
+    ...
+    toTitle(() -> startTitel());
+    ...
+}
+
+private void startTitel() {
+    erzeugeSterneTitel();
+    text("R A K E T E", "sans-serif", 1, Color.WHITE).pos(-1, 0);
+    sprite(0, 1.5, Gfx.ERDE).pos(-8, -3);
+    sprite(0, 0.3, Gfx.MOND).pos(-6, -4);
+    sprite(0, 0.7, Gfx.SONNE).pos(5, -4);
+    sprite(0, 2.5, Gfx.UFO_1).pos(8.5, 1.5);
+    sprite(0, 14, Gfx.SATURN).pos(6, 4);
+    sprite(1, 3, Gfx.ROCKET) //
+            .gameLoop((rakete, ticks, deltatime) -> {
+                rakete.pos(circlePosition(ticks, 2000, new Pos(-7, -4), new Pos(1, 4)));
+                rakete.rotation(180 + 360 * strecke(ticks, 0.5));
+            });
+    key(KeyCode.ESCAPE, (keycode) -> exit());
+    key(KeyCode.ENTER, (keycode) -> toLevel());
+}
+----
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+ 
+== Spielraster und Einheiten
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+
+== Aktion und Reaktion
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]

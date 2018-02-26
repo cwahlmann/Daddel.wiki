@@ -1,18 +1,19 @@
-== Architektur
+*https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[Architektur]*
 
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse---muss-aber-nicht[Alles ist EINE Klasse - muss aber nicht]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse[Alles ist EINE Klasse]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#bauen-und-konstruieren-fluent-api[Bauen und Konstruieren: fluent API]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
 
-== Spiel-Mechanik
+*https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[Spiel-Mechanik]*
 
-* Frames und Spielschleife
-* Lebensphasen
-* Spielraster und Einheiten
-* Aktion und Reaktion
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielstart-und-spielende[Spielstart und Spielende]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#frames-und-spielschleife[Frames und Spielschleife]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#lebensphasen[Lebensphasen]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#aktion-und-reaktion[Aktion und Reaktion]
 
-== Elemente
+*https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[Elemente]*
 
 * Sprites und Partikel
 * Partikelschwärme
@@ -21,7 +22,7 @@
 * Sounds
 * Spielschleifen und Animationen
 
-== Ereignisse
+*Ereignisse*
 
 * Tastaturereignisse
 * Kollisionen
