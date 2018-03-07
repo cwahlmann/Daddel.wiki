@@ -1,48 +1,284 @@
 == Sprites, Partikel und Partikelschwärme
 
-=== Sprite
-
 Ein Sprite ist ein bewegliches Bild, das auf dem Spielfeld angezeigt wird. Hier z.B. ein ImageSprite "Marsipolinchen":
 
 image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/sprite.png[Sprite]
 
-Ein Sprite hat eine Reihe von Eigenschaften:
-
-|===
-|*Eigenschaft*|*Beschreibung*
-
-|*Größe*
-|eine Bildgröße in Spielraster-Punkten
-
-|*Position (pos)*
-|Die Position des Sprite (Mittelpunkt) auf dem Spielraster
-
-|*Radius (r)*
-|Der Radius des Kreises in Spielrasterpunkten (default: Größe / 2); dieser wird für die Kollisionskontrolle genutzt: zwei Sprites treffen sich, wenn sich ihre Kreise schneiden.
-
-|*Drehrichtung (rotation)*
-|Der Sprite wird um diesen Wert gedreht angezeigt (gegen den Uhrzeigersinn).
-
-|*Laufrichtung (direction)*
-|Mit der move-Methode wird der Sprite in diese Richtung bewegt.
-|===
-
-Konkret gibt es zwei Sorten von Sprites: ImageSprites und TextSprites
-
-=== Partikel
-
-Ein Partikel ist eine spezielle Form von Sprite, dessen Aussehen, Position und Lebenszyklus automatisch verwaltet wird. Er  kann zum Beispiel gut für Laserstrahlen oder Explosionen verwendet werden.
+Ein Partikel ist eine spezielle Form von Sprite, dessen Aussehen, Position und Lebenszyklus automatisch verwaltet wird. Er  kann zum Beispiel gut für Laserstrahlen oder Explosionen verwendet werden. Man könnte sagen: Partikel sind kleine, automatische Wegwerf-Sprites.
 
 image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/partikel.jpg[Partikel]
 
-=== Partikelschwärme
+Daddel kennt Sprites und Partikel in je zwei Varianten: als Grafiken und als Text.
 
-== ImageSprites
+In der graphischen Variante kann Daddel sogar ganze Schwärme von Partikeln erzeugen. Die Eigenschaften der Partikel werden hier in vorgegebenen Grenzen zufällig verteilt. Ein Beispiel ist ein animierter Sternenhintergrund:
+
+image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/partikelschwarm.png[Partikelschwarm]
+
+=== Layer
+ 
+Jeder Sprite wird auf einer bestimmten Ebene angezeigt. Je kleiner die Ebene, desto weiter hinten wird der Sprite angezeigt, wird also ggf. von anderen Sprites überdeckt.
+
+Es gibt für die verschiedenen Arten von Sprites Default-Ebenen, wenn nicht explizit eine Ebene angegeben wird:
+
+|===
+| *Art* | *Default-Ebene* | *Wert*
+
+|Partikelschwärme
+|DEFAULT_BACKGROUND_LAYER
+|0
+
+|ImageSprites, Partikel
+|DEFAULT_SPRITE_LAYER
+|100
+
+|TextSprites, TextPartikel
+|DEFAULT_TEXT_LAYER
+|200
+
+|Abspann
+|DEFAULT_ROLL_LAYER
+|300
+|===
+
+=== ImageSprite
+
+
+==== Erzeugen eines Sprites
+
+Mit der Methode `sprite` der Daddel-API wird ein neuer Sprite erzeugt und auch gleich angezeigt.
+[code, java]
+----
+Daddel.sprite(int type, double maxSize, String... imagefiles)
+----
+
+`type` ist ein selbstdefinierter Typ, um verschiedene Arten von Sprites zu unterscheiden, z.B. Spieler, Monster und Gegenstände.
+
+`maxSize` ist die maximale Breite / Höhe des Sprites in Spielraster-Punkten. Bereits beim Laden wird das Bild entsprechend vergrößert oder verkleinert, so dass größere Sprites mehr Speicher belegen als kleinere.
+
+`imagefiles`: ein oder mehrere Grafiken. Damit lassen sich verschiedene Gesten und Animationen erstellen.
+
+Die tatsächliche Größe lässt sich mit `size()` abfragen. Der Typ kann mit `type()` abgefragt und geändert werden:
+ 
+[code, java]
+----
+Pos size()
+type(int type)
+int type()
+----
+
+==== Position
+
+Die Position eines Sprite wird in Spielraster-Punkten gemessen. Ein Sprite kann an einen anderen Sprite mit `parent(sprite)` angehangen werden. Die Position (`pos()`) ist dann relativ dazu, wie beim Mond, der um die Erde kreist. `effectivePos()` gibt dann die tatsächliche Position im Spielraster zurück.
+
+[code, java]
+----
+pos(double x, double y)
+pos(Pos pos)
+Pos pos()
+parent(Sprite parent)
+Pos effectivePos()
+----
+
+==== Bewegung
+
+Mit `direction()` kann die Bewegungsrichtung in Grad festgelegt werden. `move()` bewegt den Sprite dann um die Strecke in Spielraster-Punkten. Entweder die angegebene Strecke in Bewegungsrichtung `move(distance`, um die x- und y-Werte des angegebenen Positionsobjekts (`move(Pos direction)`).
+
+[code, java]
+----
+direction(double direction)
+direction()
+move(Pos direction)
+move(double distance)
+----
+
+==== Drehung
+
+Mit `rotate` und `rotation` kann die Darstellung des Sprite weitergedreht bzw. auf eine bestimmte Position gedreht werden.
+
+[code, java]
+----
+rotate(double angle)
+rotation(double rotation)
+double rotation()
+----
+
+==== Aussehen
+
+Das aktuell angezeigte Bild kann mit `actualImage()` bestimmt werden. `alpha()` ist ein Wert zwischen 0 und 1.0, der die Durchsichtigkeit des Bilds steuert. 0 ist unsichtbar, 1.0 ist komplett sichtbar.
+
+[code, java]
+----
+imageCount()
+actualImage(int actualImage)
+int actualImage()
+double alpha()
+alpha(double alpha)
+----
+
+==== Spielschleife
+
+Pro Frame (ca. 60 mal / Sekunde) wird / werden die Spielschleife(n) eines Sprite aufgerufen. Damit kann der Sprite z.B. animiert werden.
+
+[code, java]
+----
+gameLoop(SpriteGameLoop... gameLoops)
+----
+
+Eine Spielschleife wird am einfachsten als Lambda-Ausdruck angegeben:
+
+[code, java]
+----
+double speed = 1.0;
+meinSprite.gameLoop((sprite, gesamtZeit, deltaZeit) -> {
+	double s = strecke(deltaZeit, speed);
+	sprite.move(s);
+	sprite.rotate(2.0);
+});
+----
+
+Es gibt auch eine vorgefertigte Spielschleife für Animationen, die direkt eingesetzt werden kann:
+
+[code, java]
+----
+int imageStart = 2;
+int imageEnd = 6;
+boolean bounce = true; // Animation von Bild #2 bis #6 und wieder zurück
+double speed = 8; // 8 Bilder / Sekunde
+meinSprite.gameLoop(animation(imageStart, imageEnd, bounce, speed));
+---- 
+
+Selbst definierte Spielschleifen können auch wiederverwendet werden:
+
+[code, java]
+----
+SpriteGameLoop tastaturSteuerung = (sprite, gesamtZeit, deltaZeit) -> {...};
+SpriteGameLoop automatikSteuerung = (sprite, gesamtZeit, deltaZeit) -> {...};
+SpriteGameLoop bewegung = (sprite, gesamtZeit, deltaZeit) -> {...};
+
+rennauto.gameLoop(tastaturSteuerung, bewegung);
+gegner.gameLoop(automatikSteuerung, bewegung);
+---- 
+
+==== Kollisionserkennung 
+
+Bei jedem Frame prüft Daddel, ob sich Sprites berühren, genauer gesagt, ob sie sich näher kommen, als ihre beiden Radius-Werte `abstand <= sprite1.r() + sprite2.r()` zusammengerechnet. Dann wird bei den beiden beteiligten Sprites der jeweilige Kollisionslistener aufgerufen.
+
+[code, java]
+----
+r(double r)
+double r()
+collision(CollisionListener collisionListener)
+----
+
+Dieser lässt sich über eine Lambda-Funktion für einen Sprite definieren:
+
+[code, java]
+----
+rennauto.collision((me, other) -> {...});
+gegner.collision((me, other) -> {...});
+----
+
+Über den Typ eines Sprites lässt sich entscheiden, ob der andere `other` Sprite zu einer bestimmten Gruppe gehört und eine Extra-Behandlung braucht, z.B.:
+
+[code, java]
+----
+int TYPE_GEGNER = 2;
+rennauto.collision((me, other) -> {
+	if (other.type() == TYP_GEGNER) {
+		other.kill();
+	}
+});
+----
+
+=== Particle
+
+Partikel haben alle Eigenschaften eines ImageSprites, jedoch sind bestimmte Animationsmuster schon eingebaut. Partikel werden normalerweise einmal abgefeuert und dann sich selbst überlassen. Das ist praktisch für Sterne, Geschosse und Explosionen. Aber auch ein Schwarm ruhig dahinziehender Kraniche ist denkbar.
+
+==== Erzeugen eines Partikels
+
+`pos` - die Anfangsposition
+
+`type` - ein selbst festgelegter Typ
+
+`layer` - die Anzeigeebene
+
+`lebensdauer` - die Lebensdauer in ms; 0 = unendlich (Default: 1000 ms)
+
+`groesse` - die max. Größe in Spielrasterpunkten
+
+`bilder...` - die verschiedenen Bilder, mit denen der Partikel animiert wird
+
+[code, java]
+----
+Daddel.particle(int type, long lebensdauerMS, double groesse, String... bilder)
+Daddel.particle(Pos pos, int type, long lebensdauerMS, double groesse, String... bilder)
+Daddel.particle(int type, int layer, long lebensdauerMS, double groesse, String... bilder)
+Daddel.particle(Pos pos, int type, int layer, long lebensdauerMS, double groesse, String... bilder)
+----
+
+==== Bewegungssteuerung
+
+Es können Eigenschaften angegeben werden, die sich über die Lebensdauer des Partikels verändern. Darüberhinaus kann die Animationsgeschwindigkeit in Bildern / Sekunde angegeben werden (Default 10).
+
+[code, java]
+----
+rotation(double rotationStart, double rotationEnde)
+direction(double directionStart, double directionEnd)
+alpha(double alphaStart, double alphaEnd)
+speed(double speedStart, double speedEnd)
+speedAnimation(double speedAnimation)
+---- 
+
+==== Lebensende
+
+Mit der Methode `outsideGrid()` kann das Verhalten bei Verlassen des Spielrasters definiert werden, mit der Methode `endOfLife()` das Verhalten bei Ende der Lebensdauer:
+
+|===
+|Strategie |Beschreibung
+
+|PARTICLE_BOUNCE 
+|Animation hin und zurück
+
+|PARTICLE_IGNORE 
+|Ereignis ignorieren
+
+|PARTICLE_KILL
+|sterben lassen
+
+|PARTICLE_RESTART 
+|neu starten
+
+|PARTICLE_REAPPEAR 
+|auf der anderen Seite des Bildschirms erneut erscheinen lassen
+
+|PARTICLE_STOP 
+|einfrieren
+
+|===
+
+Mit der Methoder `onDeath()` wird ein Listener installiert, der bei Tod des Partikels aufgerufen wird.
+
+[code, java]
+----
+outsideGrid(ParticleStrategy outsideGridStrategy)
+endOfLife(ParticleStrategy endOfLifeStrategy)
+onDeath(ParticleDiesListener particleDiesListener) {
+---- 
+
+*Beispiel:*
+
+[code, java]
+----
+meinPartikel.endOfLife(PARTICLE_KILL); 
+meinPartikel.onDeath(partikel -> log.info("Der Partikel ist tot."));
+---- 
+
+=== Partikelschwärme
 
 == TextSprites
 
-== Sounds
+== Abspann (ROll)
 
-== Spielschleifen und Animationen
+== Sounds
 
 

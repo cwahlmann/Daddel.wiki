@@ -21,6 +21,7 @@
 * TextSprites
 * Sounds
 * Spielschleifen und Animationen
+* Timer
 
 *Ereignisse*
 
