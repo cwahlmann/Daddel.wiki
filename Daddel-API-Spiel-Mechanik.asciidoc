@@ -61,11 +61,10 @@ Daddel übernimmt die Hauptspielschleife selbst und delegiert hier und da an sel
 [source, java]
 ----
 private void basicGameLoop(long gesamtZeit, long deltaZeit) {
-    runSprites(deltaZeit);
-    runTexts(deltaZeit);
-    runTileMap(deltaZeit);
-    gameLoop(gesamtZeit, deltaZeit);
-    checkCollisions();
+	runSprites(deltaZeit);
+	runTimers(deltaZeit);
+	gameLoop(gesamtZeit, deltaZeit);
+	checkCollisions();
 }
 ----
 
@@ -73,7 +72,7 @@ Dabei fällt auf, dass der Spielschleife zwei Werte übergeben werden: `gesamtZe
 
 Beide Werte werden gebraucht, um Dinge wie z.B. die Strecke auszurechnen, die ein Sprite in diesem Frame zurücklegen muss, damit eine bestimmte Geschwindigkeit erreicht wird.
 
-In der internen Spielschleife werden erst alle ImageSprites animiert, dann alle TextSprites und dann eine ggf. vorhandene TileMap. Danach wird eine Methode `gameloop()` aufgerufen, die standartmäßig erstmal nichts macht, aber im Spiel überschrieben werden kann, z.B. um das aktuelle Wetter im Spiel auszurechnen (wie die Methode `bestimmeAktuellesWetter` aussieht, bleibt dabei euerer Fantasie überlassen):
+In der internen Spielschleife werden erst alle Sprites animiert, dann werden alle selbstdefinierten Timer aufgerufen. Danach wird eine Methode `gameloop()` aufgerufen, die standartmäßig erstmal nichts macht, aber im Spiel überschrieben werden kann (z.B. um das aktuelle Wetter im Spiel auszurechnen - wie eine Methode `bestimmeAktuellesWetter` aussieht, bleibt dabei euerer Fantasie überlassen):
 
 [source, java]
 ----
@@ -85,17 +84,17 @@ public void gameLoop(long gesamtZeit, long deltaZeit) {
 
 Am Schluss werden alle Sprites noch auf gegenseitige Kollisionen überprüft.
 
-Jeder Sprite hat nun noch seine eigene Gameloop-Methode, in die eine oder mehrere Lambda-Funktionen eingehangen werden können. Den Lambda-Funktionen wird zusätzlich zu den beiden Zeit-Werten noch eine Referenz auf den Sprite übergeben. Im Beispiel wird die Bewegung einer Rakete über die Spielschleife der Rakete gesteuert:
+Jeder Sprite hat  seine eigene Gameloop-Methode, in die eine oder mehrere Lambda-Funktionen eingehangen werden können. Den Lambda-Funktionen wird zusätzlich zu den beiden Zeit-Werten noch eine Referenz auf den Sprite übergeben. Im Beispiel wird die Bewegung einer Rakete über die Spielschleife der Rakete gesteuert:
 
 [source, java]
 ----
 // erzeuge die Rakete
-rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM) //
-    .pos(0,0) //
+rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM)
+    .pos(0,0)
     // In der Spielschleife der Rakete wird diese bewegt
     .gameLoop((me, totaltime, deltatime) -> {
-	double strecke = strecke(deltatime, RAKETE_GESCHWINDIGKEIT);
-        bewegeRakete(strecke);
+		double strecke = strecke(deltatime, RAKETE_GESCHWINDIGKEIT);
+	    bewegeRakete(strecke);
     });
 ----
 
@@ -189,8 +188,119 @@ https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
  
 == Spielraster und Einheiten
 
+In Daddel gibt es .. mehrere Einheiten, die eine wesentliche Rolle spielen:
+
+|===
+|Einheit |Klasse |Beschreibung
+
+| Pixel
+| ScrPos(int x,int y)
+| Dies sind die physischen Pixel des Bildschirms (oder Bildschirmfensters);
+  Bildschirme in HD-Auflösung haben beispielsweise eine Auflösung von 1920 mal 1080 Pixel.
+  In Daddel wirst du außer bei der Einstellung der Fenstergröße nichts mit Pixeln zu tun haben.
+  
+| Spielrasterpunkte
+| Pos(double x, double y)
+| Mit dem Befehl `grid(double x0, double x1, double y0, double y1)` wird ein aus Quadraten bestehendes Raster 
+  über dem Bildschirm aufgespannt. `grid(-2.0, 2.0, -1.0, 1.0)` definiert beispielsweise ein Raster von 4 Kästchen horizontal
+  und 2 Kästchen vertikal. Beinahe alle Einstellungen und Parameter beziehen sich auf Spielrasterpunkte, sei es eine Position
+  oder eine Geschwindigkeit.
+
+| Kachel-Spielfeld-Position
+| MapPos(int x, int y, int z)
+| Dies ist die Position einer Entity auf einem gekachelten Spielfeld. `z` ist dabei Ebene, auf der die Entity sich 
+  gerade befindet (0 ist quasi das Erdgeschoss, 2 der zweite Stock und so weiter). Die Umrechnung von 
+  Kachel-Spielfeld-Position in eine Spielraster-Position wird intern erledigt.
+|===
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
 
 == Aktion und Reaktion
+
+Die Spielmechanik basiert (im Gegensatz zu früheren Programmierstilen) *nicht* auf *imperativer Programmierung*.
+
+Warum eigentlich nicht?
+
+Hier wird ein Programm Befehl für Befehl von oben nach unten abgearbeitet wird. Das ist leicht zu verstehen
+und zu lernen, wie eine Schritt-für-Schritt-Anleitung. Imperativ heisst: ich schicke meine Truppen los und kontrolliere alle ihre Bewegungen bis ins Detail. 
+
+Allerdings: ab einer bestimmten Zahl von Objekten (Sprites) ist das eine unmögliche Aufgabe. Ergebnis ist unübersichtlicher Mega-Monster-Spaghetti-Code.
+
+Ein Beispiel:
+
+.Imperativ
+[code, java]
+----
+init() {
+	auto = new Auto();
+	laterne1 = new Laterne();
+	laterne2 = new Laterne();
+}
+
+gameloop() {
+	if (auto.tank().leer()) {
+	    auto.stop();
+	} else {
+		taste = warteAufTaste();
+		case (taste) {
+		    switch LEFT: auto.links(); break;
+		    switch RECHTS: auto.rechts(); break;
+		    switch HOCH: auto.gasgeben(); break;
+		    switch RUNTER: auto.bremsen(); break;
+		}
+	    auto.fahre();
+		if (auto.trifft(laterne1)) {
+		    auto.kaputt();
+		    laterne.kaputt();
+		} else if (auto.trifft(laterne2)) {
+			auto.kaputt();
+			laterne2.kaputt();
+		}
+	} 
+}
+----
+
+Wie wärs mit einer kleinen Programmieraufgabe: erweitere das Programm um ein programmgesteuertes Taxi, einen Bagger und eine Fahrradrikscha, dazu ein paar Laternen und eine Reihe von Müllcontainern und Pollern zum Umfahren.
+
+Wenn du damit durch bist, füge ein weiteres Auto für einen Mehrspieler-Modus hinzu. LOL
+
+Die Welt besteht halt aus vielen Individuen, und Dinge passieren durcheinander.
+Es ist viel leichter, auf Ereignisse zu reagieren, anstatt alles im Voraus zu planen.
+
+Der Programmierstil dahinter nennt sich *ereignisbasierte Programmierung*. Ein Druck auf eine Taste ist ein Ereignis, auf das mit ein paar Befehlen regiert wird. Ebenso wird auf eine Kollision nur reagiert (alle Beteiligten gehen kaputt).
+
+Das Ganze ließe sich dann so beschreiben:
+
+.Ereignisorientiert
+[code, java]
+----
+init() {
+	auto = new Auto();
+	laterne1 = new Laterne();
+	laterne2 = new Laterne();
+
+	auto.kollidiert(other -> {
+	    auto.kaputt();
+	    other.kaputt();
+	});
+
+	key(LEFT, key -> auto.links());
+	key(RIGHT, key -> auto.rechts());
+	key(HOCH, key -> auto.gasgeben());
+	key(RUNTER, key -> auto.bremsen());
+}
+
+gameloop() {
+	if (auto.tank().leer()) {
+	    auto.stop();
+	} else {
+	    auto.fahre();
+	} 
+}
+----
+
+Und nochmal: erweitere das Programm um ein programmgesteuertes Taxi, einen Bagger und eine Fahrradrikscha, usw... (siehe oben).
+
+Obiger Code lässt sich problemlos um weitere Objekte erweitern, ohne unbersichtlich zu werden.
+Dinge passieren. Die Spieleengine kümmert sich darum, Ereignisse bekannt zu machen. Das Programm reagiert. Fertig.
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]

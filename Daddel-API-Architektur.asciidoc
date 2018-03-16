@@ -113,9 +113,8 @@ https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
 
 == Funktionale Programmierung: Lambdas
 
-Um auf Ereignisse reagieren zu können, ist es oft nötig, eine Funktion an Daddel zu übergeben, die dann zur richtigen Zeit ausgeführt wird. Z.B. wenn zwei Sprites aufeinandertreffen. In Java wird das klassischerweise über sogenannte "Listener" realisiert, die ein Interface implementieren:
+Um auf Ereignisse reagieren zu können, ist es oft nötig, eine Funktion an Daddel zu übergeben, die dann zur richtigen Zeit ausgeführt wird. Z.B. wenn zwei Sprites aufeinandertreffen. In Java wird das klassischerweise über sogenannte "Listener" realisiert, die folgendes Interface implementieren:
 
-.Listener-Interface für Kollisionen
 [source, java]
 ----
 public interface CollisionListener {
@@ -123,7 +122,8 @@ public interface CollisionListener {
 }
 ----
 
-.Konkreter Kollisions-Listener
+Ein konkreter Kollisions-Listener implementiert nun das Interface:
+
 [source, java]
 ----
 public class MeinKollisionsListener implements CollisionListener {
@@ -162,7 +162,7 @@ public class Losdaddeln extends Daddel {
 }
 ----
 
-Das ist auch noch nicht so schön. Deshalb wurden mit Java 8 Lambda-Ausdrücke eingeführt, mit denen sich das Ganze sehr viel eleganter formulieren lässt:
+Das ist viel unsinnige Schreiberei. Deshalb wurden mit Java 8 Lambda-Ausdrücke eingeführt, mit denen sich das Ganze kürzer und eleganter formulieren lässt:
 
 [source, java]
 ----
@@ -188,7 +188,7 @@ public class Losdaddeln extends Daddel {
 }
 ----
 
-Oder die Befehle werden in eine eigene Methode ausgelagert:
+Eine Möglichkeit, das Programm übersichtlich zu strukturieren, ist, die Befehle in eine eigene Methode auszulagern:
 
 [source, java]
 ----
@@ -205,3 +205,41 @@ public class Losdaddeln extends Daddel {
 }
 ----
 
+Oder das Lambda wird als Konstante definiert:
+
+[source, java]
+----
+public class Losdaddeln extends Daddel {
+    public void listenerEinbauen() {
+        meinSprite.collision(bumm);
+    }
+    
+    private CollisionListener bumm = (me, other) -> {
+        other.kill());
+        me.kill();
+        ...
+    };
+}
+----
+
+Oder durch eine Methode bei Bedarf erzeugt, z.B. um Parameter mitzugeben:
+
+[source, java]
+----
+public class Losdaddeln extends Daddel {
+    public void listenerEinbauen() {
+        meinSprite.collision(bumm(150));
+    }
+    
+    private CollisionListener bumm(int punkte) {
+	    return (me, other) -> { 
+	        other.kill());
+	        me.kill();
+	        score += punkte;
+	        ...
+    	};	
+    }
+}
+----
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
