@@ -259,9 +259,16 @@ gameloop() {
 }
 ----
 
-Wie wärs mit einer kleinen Programmieraufgabe: erweitere das Programm um ein programmgesteuertes Taxi, einen Bagger und eine Fahrradrikscha, dazu ein paar Laternen und eine Reihe von Müllcontainern und Pollern zum Umfahren.
+Wie wärs mit einer kleinen Programmieraufgabe:
 
-Wenn du damit durch bist, füge ein weiteres Auto für einen Mehrspieler-Modus hinzu. LOL
+* erweitere das Programm um 
+** ein programmgesteuertes Taxi 
+** einen Bagger und eine Fahrradrikscha
+** dazu ein paar Laternen und Reihe von Müllcontainern und Pollern zum Umfahren.
+
+* Wenn du damit durch bist, füge ein weiteres Auto für einen Mehrspieler-Modus hinzu.
+
+Nicht so schön?
 
 Die Welt besteht halt aus vielen Individuen, und Dinge passieren durcheinander.
 Es ist viel leichter, auf Ereignisse zu reagieren, anstatt alles im Voraus zu planen.
@@ -298,9 +305,15 @@ gameloop() {
 }
 ----
 
-Und nochmal: erweitere das Programm um ein programmgesteuertes Taxi, einen Bagger und eine Fahrradrikscha, usw... (siehe oben).
+Und nochmal:
 
-Obiger Code lässt sich problemlos um weitere Objekte erweitern, ohne unbersichtlich zu werden.
-Dinge passieren. Die Spieleengine kümmert sich darum, Ereignisse bekannt zu machen. Das Programm reagiert. Fertig.
+* erweitere das Programm um 
+** ein programmgesteuertes Taxi
+** einen Bagger 
+** ... usw. (siehe oben)
+
+Das klappt mit obigem Code recht problemlos, ohne dass es unbersichtlich wird.
+Dinge passieren. Die Spieleengine kümmert sich darum, Ereignisse bekannt zu machen. 
+Das Programm reagiert. Fertig.
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
