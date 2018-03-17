@@ -1,3 +1,12 @@
+= Elemente
+
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Sprites-Partikel-und-Partikelschw%C3%A4rme[Sprites, Partikel und Partikelschwärme]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#TextSprites[TextSprites]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elementegekacheltes-Spielfeld-TileMap#[gekacheltes Spielfeld (TileMap)]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Abspann-Roll[Abspann (Roll)]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Sounds[Sounds]
+* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Konfigurationsdatei-Setup[Konfigurationsdatei (Setup)]
+
 == Sprites, Partikel und Partikelschwärme
 
 Ein Sprite ist ein bewegliches Bild, das auf dem Spielfeld angezeigt wird. Hier z.B. ein ImageSprite "Marsipolinchen":
@@ -301,13 +310,71 @@ https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
 === Partikelschwärme
 
+Manchmal möchte man nicht jeden Partikel einzeln erzeugen, sondern eine große Anzahl. Außerdem sollen sie sich nicht alle gleich bewegen und aussehen, sondern innerhalb bestimmter Grenzen zufällig erzeugt werden.
+
+Nehmen wir z.B. einen animierten Sternenhimmel.
+Jeder der 200 Sterne soll in etwa folgende Eigenschaften haben:
+
+|===
+|Eigenschaft | Beschreibung
+
+|Position
+|Der Stern soll irgendwo innerhalb des Spielrasters (-10, 10, -5, 5) erscheinen.
+
+|Größe
+|Ein Stern soll zwischen 0.01 und 0.1 Spielrasterpunkten groß sein.
+
+|Bewegungsrichtung
+|Alle Sterne sollen sich nach unten bewegen.
+
+|Bewegungsgeschwindigkeit
+|Die Geschwindigkeit soll zwischen 1 und 5 Spielrasterpunkten pro Sekunde betragen 
+
+|Verhalten
+|Wenn ein Stern sich unten aus dem Bild herausbewegt, soll er oben erneut erscheinen.
+|===
+
+Solche Schwärme von Partikeln lassen sich mit dem Befehl `particleSwarmBuilder()` erzeugen.
+Der im Beispiel genannte Sternenhimmel mit 200 Sternen lässt sich so erzeugen: 
+
+[code, java]
+----
+int TYP_STERN = 3;
+grid(-10, 10, -5, 5);
+
+particleSwarmBuilder(200, TYP_STERN, Gfx.STERN)
+	.initialPosRange(new Pos(-10, -5), new Pos(10, 5))
+	.sizeRange(0.01, 0.1, 4)
+	.direction(90)
+	.speedRange(1, 5)
+	.outsideGrid(PARTICLE_REAPPEAR)
+	.create();
+----
+
+Wichtig ist, dass hier, anders als bei normalen Sprites und Partikeln, der Schwarm erst 
+durch das abschließende `.create()` tatsächlich erzeugt wird.
+
+image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/partikelschwarm.png[Partikelschwarm]
+
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
 == TextSprites
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
-== Abspann (ROll)
+== gekacheltes Spielfeld (TileMap)
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+
+=== Tiles 
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+
+=== Entities
+
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+
+== Abspann (Roll)
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
@@ -315,4 +382,6 @@ https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
+== Konfigurationsdatei (Setup)
 
+https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
