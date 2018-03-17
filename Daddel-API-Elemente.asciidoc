@@ -322,7 +322,7 @@ Jeder der 200 Sterne soll in etwa folgende Eigenschaften haben:
 |Der Stern soll irgendwo innerhalb des Spielrasters (-10, 10, -5, 5) erscheinen.
 
 |Größe
-|Ein Stern soll zwischen 0.01 und 0.1 Spielrasterpunkten groß sein.
+|Ein Stern soll zwischen 0.05 und 0.2 Spielrasterpunkten groß sein.
 
 |Bewegungsrichtung
 |Alle Sterne sollen sich nach unten bewegen.
@@ -344,7 +344,7 @@ grid(-10, 10, -5, 5);
 
 particleSwarmBuilder(200, TYP_STERN, Gfx.STERN)
 	.initialPosRange(new Pos(-10, -5), new Pos(10, 5))
-	.sizeRange(0.01, 0.1, 4)
+	.sizeRange(0.05, 0.2, 4)
 	.direction(90)
 	.speedRange(1, 5)
 	.outsideGrid(PARTICLE_REAPPEAR)
@@ -354,7 +354,7 @@ particleSwarmBuilder(200, TYP_STERN, Gfx.STERN)
 Wichtig ist, dass hier, anders als bei normalen Sprites und Partikeln, der Schwarm erst 
 durch das abschließende `.create()` tatsächlich erzeugt wird.
 
-image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/partikelschwarm.png[Partikelschwarm]
+image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/sternenhimmel.png[Sternenhimmel]
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
