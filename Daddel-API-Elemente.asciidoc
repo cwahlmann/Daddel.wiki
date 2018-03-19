@@ -3,13 +3,13 @@
 
 * <<sprites,Sprites und Partikel>>
 ** <<layer,Layer>>
-** <<image-sprite, ImageSprite>>
-** <<particle, Particle>>
-* <<texte, TextSprites>>
-* <<tilemap, gekacheltes Spielfeld (TileMap)>>
-* <<roll, Abspann (Roll)>>
-* <<sounds, Sounds>>
-* <<setup, Konfigurationsdatei (Setup)>>
+** <<image-sprite,ImageSprite>>
+** <<particle,Particle>>
+* <<texte,TextSprites>>
+* <<tilemap,gekacheltes Spielfeld (TileMap)>>
+* <<roll,Abspann (Roll)>>
+* <<sounds,Sounds>>
+* <<setup,Konfigurationsdatei (Setup)>>
 
 link:Daddel-API[ZURÜCK]
 
