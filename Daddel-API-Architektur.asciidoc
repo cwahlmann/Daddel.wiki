@@ -1,12 +1,16 @@
+[#architektur]
+= Architektur
+
 Daddel tritt mit dem Anspruch an, eine echte Erleichterung zu sein, wenn man als junger Mensch Java lernen möchte, oder es einem jungen Menschen beibringen möchte. Damit die zugehörige Daddel-API leicht bekömmlich sei :milk_glass: , und ein stolperfreies :man_technologist: :woman_technologist: Coding-Erlebnis im Hoch- und Tiefflug :eagle: ermögliche, wurden ein paar Design-Entscheidungen getroffen und umgesetzt.
 
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#alles-ist-eine-klasse[Alles ist EINE Klasse]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#bauen-und-konstruieren-fluent-api[Bauen und Konstruieren: fluent API]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
+* <<alles-eine-klasse,Alles ist EINE Klasse>>
+* <<fluent-api,Bauen und Konstruieren: fluent API>>
+* <<konvention-ueber-konfiguration,sinnvolle Defaultwerte: Konvention über Konfiguration>>
+* <<lambdas,Funktionale Programmierung: Lambdas>>
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API[ZURÜCK]
 
+[#alles-eine-klasse]
 == Alles ist EINE Klasse
 
 In Java gilt der Grundsatz: "alles ist eine Klasse".
@@ -30,6 +34,7 @@ Natürlich ist man nicht darauf beschränkt. Der erfahrene Java-Nerd mag sich mu
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
 
+[#fluent-api]
 == Bauen und Konstruieren: fluent API
 
 Wenn man in Java eine neues Objekt erzeugen möchte, sagen wir mal, einen ImageSprite, dann geht das klassischerweise mit dem "new"-Operator:
@@ -87,6 +92,7 @@ double aktuelleRotation = meinSprite.rotation(); // ergibt 270
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
 
+[#konvention-ueber-konfiguration]
 == sinnvolle Defaultwerte: Konvention über Konfiguration
 
 Beim Programmieren will ich möglichst wenig unsinniges Zeug in meinem Code haben. Dann bleibt der Übersichtlich, und ich finde mich gut darin zurecht.
@@ -111,6 +117,7 @@ sprite(type, 6, Gfx.ROCKET).r(2);
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
 
+[#lambdas]
 == Funktionale Programmierung: Lambdas
 
 Um auf Ereignisse reagieren zu können, ist es oft nötig, eine Funktion an Daddel zu übergeben, die dann zur richtigen Zeit ausgeführt wird. Z.B. wenn zwei Sprites aufeinandertreffen. In Java wird das klassischerweise über sogenannte "Listener" realisiert, die folgendes Interface implementieren:

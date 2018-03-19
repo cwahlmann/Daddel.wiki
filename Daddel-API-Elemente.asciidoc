@@ -70,6 +70,8 @@ Daddel.sprite(int type, double maxSize, String... imagefiles)
 
 `imagefiles`: ein oder mehrere Grafiken. Damit lassen sich verschiedene Gesten und Animationen erstellen.
 
+Im Interface `Gfx` im Package `de.dreierschach.daddel.gfx` finden sich die Dateinamen der bereits mitgelieferten Grafiken, z.B: Gfx.ROCKET. Die Grafiken stammen zum Teil von der Seite https://openclipart.org und stehen zumeist unter der Creative-Common-Licence.
+
 Die tatsächliche Größe lässt sich mit `size()` abfragen. Der Typ kann mit `type()` abgefragt und geändert werden:
  
 [code, java]
@@ -343,15 +345,18 @@ int TYP_STERN = 3;
 grid(-10, 10, -5, 5);
 
 particleSwarmBuilder(200, TYP_STERN, Gfx.STERN)
-	.initialPosRange(new Pos(-10, -5), new Pos(10, 5))
-	.sizeRange(0.05, 0.2, 4)
+	.initialPosRange(new Pos(-10, 
+	-5), new Pos(10, 5))
+	.sizeRange(0.05, 0.2, 4) // 1)
 	.direction(90)
 	.speedRange(1, 5)
 	.outsideGrid(PARTICLE_REAPPEAR)
 	.create();
 ----
 
-Wichtig ist, dass hier, anders als bei normalen Sprites und Partikeln, der Schwarm erst 
+1) Da für jede Sprite-Größe ein eigenes Bild im Arbeitsspeicher erzeugt wird, muss die Anzahl der Größen eingeschränkt werden. Hier sind es 4.
+
+2) Wichtig ist, dass hier, anders als bei normalen Sprites und Partikeln, der Schwarm erst 
 durch das abschließende `.create()` tatsächlich erzeugt wird.
 
 image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/sternenhimmel.png[Sternenhimmel]
@@ -359,6 +364,11 @@ image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/sternenhimme
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
 == TextSprites
+
+[code, java]
+----
+
+----
 
 https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
