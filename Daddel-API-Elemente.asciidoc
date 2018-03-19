@@ -1,12 +1,24 @@
+[#elemente]
 = Elemente
 
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Sprites-Partikel-und-Partikelschw%C3%A4rme[Sprites, Partikel und Partikelschwärme]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#TextSprites[TextSprites]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elementegekacheltes-Spielfeld-TileMap#[gekacheltes Spielfeld (TileMap)]
+* link:Daddel-API-Elemente#Sprites-Partikel-und-Partikelschw%C3%A4rme[Sprites, Partikel und Partikelschwärme]
+* link:Daddel-API-Elemente#TextSprites[TextSprites]
+* link:Daddel-API-Elementegekacheltes-Spielfeld-TileMap#[gekacheltes Spielfeld (TileMap)]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Abspann-Roll[Abspann (Roll)]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Sounds[Sounds]
 * https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Konfigurationsdatei-Setup[Konfigurationsdatei (Setup)]
 
+* <<sprites,Sprites und Partikel>>
+** <<layer,Layer>>
+** <<image-sprite, ImageSprite>>
+** <<particle, Particle>>
+* <<texte, TextSprites>>
+* <<tilemap, gekacheltes Spielfeld (TileMap)>>
+* <<roll, Abspann (Roll)>>
+* <<sounds, Sounds>>
+* <<setup, Konfigurationsdatei (Setup)>>
+
+[#sprites]
 == Sprites, Partikel und Partikelschwärme
 
 Ein Sprite ist ein bewegliches Bild, das auf dem Spielfeld angezeigt wird. Hier z.B. ein ImageSprite "Marsipolinchen":
@@ -23,8 +35,9 @@ In der graphischen Variante kann Daddel sogar ganze Schwärme von Partikeln erze
 
 image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/partikelschwarm.png[Partikelschwarm]
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
+[#layer]
 === Layer
  
 Jeder Sprite wird auf einer bestimmten Ebene angezeigt. Je kleiner die Ebene, desto weiter hinten wird der Sprite angezeigt, wird also ggf. von anderen Sprites überdeckt.
@@ -51,8 +64,9 @@ Es gibt für die verschiedenen Arten von Sprites Default-Ebenen, wenn nicht expl
 |300
 |===
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
+[#image-sprite]
 === ImageSprite
 
 
@@ -81,7 +95,7 @@ type(int type)
 int type()
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Position
 
@@ -96,7 +110,7 @@ parent(Sprite parent)
 Pos effectivePos()
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Bewegung
 
@@ -110,7 +124,7 @@ move(Pos direction)
 move(double distance)
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Drehung
 
@@ -123,7 +137,7 @@ rotation(double rotation)
 double rotation()
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Aussehen
 
@@ -138,7 +152,7 @@ double alpha()
 alpha(double alpha)
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Spielschleife
 
@@ -184,7 +198,7 @@ rennauto.gameLoop(tastaturSteuerung, bewegung);
 gegner.gameLoop(automatikSteuerung, bewegung);
 ---- 
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Kollisionserkennung 
 
@@ -217,13 +231,14 @@ rennauto.collision((me, other) -> {
 });
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
+[#particle]
 === Particle
 
 Partikel haben alle Eigenschaften eines ImageSprites, jedoch sind bestimmte Animationsmuster schon eingebaut. Partikel werden normalerweise einmal abgefeuert und dann sich selbst überlassen. Das ist praktisch für Sterne, Geschosse und Explosionen. Aber auch ein Schwarm ruhig dahinziehender Kraniche ist denkbar.
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Erzeugen eines Partikels
 
@@ -247,7 +262,7 @@ Daddel.particle(int type, int layer, long lebensdauerMS, double groesse, String.
 Daddel.particle(Pos pos, int type, int layer, long lebensdauerMS, double groesse, String... bilder)
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Bewegungssteuerung
 
@@ -262,7 +277,7 @@ speed(double speedStart, double speedEnd)
 speedAnimation(double speedAnimation)
 ---- 
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 ==== Lebensende
 
@@ -308,7 +323,7 @@ meinPartikel.endOfLife(PARTICLE_KILL);
 meinPartikel.onDeath(partikel -> log.info("Der Partikel ist tot."));
 ---- 
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 === Partikelschwärme
 
@@ -361,8 +376,9 @@ durch das abschließende `.create()` tatsächlich erzeugt wird.
 
 image::https://github.com/cwahlmann/Daddel/blob/develop/screenshots/sternenhimmel.png[Sternenhimmel]
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
+[#texte]
 == TextSprites
 
 [code, java]
@@ -370,28 +386,32 @@ https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
 
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
+[#tilemap]
 == gekacheltes Spielfeld (TileMap)
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 === Tiles 
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
 === Entities
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
+[#roll]
 == Abspann (Roll)
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
+[#sounds]
 == Sounds
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>
 
+[#setup]
 == Konfigurationsdatei (Setup)
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente[ZURÜCK]
+<<elemente,ZURÜCK>>

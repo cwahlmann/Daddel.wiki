@@ -8,7 +8,7 @@ Daddel tritt mit dem Anspruch an, eine echte Erleichterung zu sein, wenn man als
 * <<konvention-ueber-konfiguration,sinnvolle Defaultwerte: Konvention über Konfiguration>>
 * <<lambdas,Funktionale Programmierung: Lambdas>>
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API[ZURÜCK]
+link:Daddel-API[ZURÜCK]
 
 [#alles-eine-klasse]
 == Alles ist EINE Klasse
@@ -32,7 +32,7 @@ public class Losdaddeln extends Daddel {
 
 Natürlich ist man nicht darauf beschränkt. Der erfahrene Java-Nerd mag sich munter austoben und mit Bergen von Klassen jonglieren, dass es nur so eine Freude ist. Muss er aber nicht.
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
+<<architektur,ZURÜCK>>
 
 [#fluent-api]
 == Bauen und Konstruieren: fluent API
@@ -90,7 +90,7 @@ Ohne Parameter erhält man über die gleichen Methoden den aktuellen Wert der Ei
 double aktuelleRotation = meinSprite.rotation(); // ergibt 270
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
+<<architektur,ZURÜCK>>
 
 [#konvention-ueber-konfiguration]
 == sinnvolle Defaultwerte: Konvention über Konfiguration
@@ -115,7 +115,7 @@ reicht auch:
 sprite(type, 6, Gfx.ROCKET).r(2);
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
+<<architektur,ZURÜCK>>
 
 [#lambdas]
 == Funktionale Programmierung: Lambdas
@@ -249,4 +249,4 @@ public class Losdaddeln extends Daddel {
 }
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[ZURÜCK]
+<<architektur,ZURÜCK>>

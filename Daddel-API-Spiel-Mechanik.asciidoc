@@ -1,11 +1,14 @@
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielstart-und-spielende[Spielstart und Spielende]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#frames-und-spielschleife[Frames und Spielschleife]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#lebensphasen[Lebensphasen]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik#aktion-und-reaktion[Aktion und Reaktion]
+= Spielmechanik
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API[ZURÜCK]
+* link:Daddel-API-Spiel-Mechanik#spielstart-und-spielende[Spielstart und Spielende]
+* link:Daddel-API-Spiel-Mechanik#frames-und-spielschleife[Frames und Spielschleife]
+* link:Daddel-API-Spiel-Mechanik#lebensphasen[Lebensphasen]
+* link:Daddel-API-Spiel-Mechanik#spielraster-und-einheiten[Spielraster und Einheiten]
+* link:Daddel-API-Spiel-Mechanik#aktion-und-reaktion[Aktion und Reaktion]
 
+link:Daddel-API[ZURÜCK]
+
+[#spielstart-und-spielende]
 == Spielstart und Spielende
 
 Ein mit Daddel geschriebenes Spiel muss diese Struktur haben:
@@ -39,8 +42,9 @@ public void spielBeenden() {
 }
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+<<spiel-mechanik,ZURÜCK>>
 
+[#frames-und-spielschleife]
 == Frames und Spielschleife
 
 Ein Spiel ist so eine Art Film, der auf dem Computermonitor abläuft. Daddel arbeitet dabei mit ca. 60 Bildern pro Sekunde, man spricht auch von 60 frames per second (fps). Dabei verändert sich das Bild von Frame zu Frame, was wir dann als Bewegung wahrnehmen.
@@ -98,8 +102,9 @@ rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM)
     });
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+<<spiel-mechanik,ZURÜCK>>
 
+[#lebensphasen]
 == Lebensphasen
 
 |===
@@ -184,8 +189,9 @@ private void startTitel() {
 }
 ----
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+<<spiel-mechanik,ZURÜCK>>
  
+[#spielraster-und-einheiten]
 == Spielraster und Einheiten
 
 In Daddel gibt es .. mehrere Einheiten, die eine wesentliche Rolle spielen:
@@ -212,8 +218,10 @@ In Daddel gibt es .. mehrere Einheiten, die eine wesentliche Rolle spielen:
   gerade befindet (0 ist quasi das Erdgeschoss, 2 der zweite Stock und so weiter). Die Umrechnung von 
   Kachel-Spielfeld-Position in eine Spielraster-Position wird intern erledigt.
 |===
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
 
+<<spiel-mechanik,ZURÜCK>>
+
+[#aktion-und-reaktion]
 == Aktion und Reaktion
 
 Die Spielmechanik basiert (im Gegensatz zu früheren Programmierstilen) *nicht* auf *imperativer Programmierung*.
@@ -316,4 +324,4 @@ Das klappt mit obigem Code recht problemlos, ohne dass es unbersichtlich wird.
 Dinge passieren. Die Spieleengine kümmert sich darum, Ereignisse bekannt zu machen. 
 Das Programm reagiert. Fertig.
 
-https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[ZURÜCK]
+<<spiel-mechanik,ZURÜCK>>
