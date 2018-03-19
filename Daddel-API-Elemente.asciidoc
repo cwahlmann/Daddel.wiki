@@ -1,13 +1,6 @@
 [#elemente]
 = Elemente
 
-* link:Daddel-API-Elemente#Sprites-Partikel-und-Partikelschw%C3%A4rme[Sprites, Partikel und Partikelschwärme]
-* link:Daddel-API-Elemente#TextSprites[TextSprites]
-* link:Daddel-API-Elementegekacheltes-Spielfeld-TileMap#[gekacheltes Spielfeld (TileMap)]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Abspann-Roll[Abspann (Roll)]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Sounds[Sounds]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Elemente#Konfigurationsdatei-Setup[Konfigurationsdatei (Setup)]
-
 * <<sprites,Sprites und Partikel>>
 ** <<layer,Layer>>
 ** <<image-sprite, ImageSprite>>
@@ -17,6 +10,8 @@
 * <<roll, Abspann (Roll)>>
 * <<sounds, Sounds>>
 * <<setup, Konfigurationsdatei (Setup)>>
+
+link:Daddel-API[ZURÜCK]
 
 [#sprites]
 == Sprites, Partikel und Partikelschwärme
