@@ -1,9 +1,9 @@
 *https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur[Architektur]*
 
-* <<Daddel-API-Architektur#alles-eine-klasse,Alles ist EINE Klasse>>
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#bauen-und-konstruieren-fluent-api[Bauen und Konstruieren: fluent API]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#sinnvolle-defaultwerte-konvention-%C3%BCber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
-* https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Architektur#funktionale-programmierung-lambdas[Funktionale Programmierung: Lambdas]
+* link:Daddel-API-Architektur#alles-eine-klasse[Alles ist EINE Klasse]
+* link:Daddel-API-Architektur#fluent-api[Bauen und Konstruieren: fluent API]
+* link:Daddel-API-Architektur#konvention-ueber-konfiguration[sinnvolle Defaultwerte: Konvention über Konfiguration]
+* link:Daddel-API-Architektur#lambdas[Funktionale Programmierung: Lambdas]
 
 *https://github.com/cwahlmann/Daddel/wiki/Daddel-API-Spiel-Mechanik[Spiel-Mechanik]*
 
