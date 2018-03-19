@@ -1,3 +1,4 @@
+[#spiel-mechanik]
 = Spielmechanik
 
 * link:Daddel-API-Spiel-Mechanik#spielstart-und-spielende[Spielstart und Spielende]
