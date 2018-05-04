@@ -66,10 +66,10 @@ Daddel übernimmt die Hauptspielschleife selbst und delegiert hier und da an sel
 [source, java]
 ----
 private void basicGameLoop(long gesamtZeit, long deltaZeit) {
-	runSprites(deltaZeit);
-	runTimers(deltaZeit);
-	gameLoop(gesamtZeit, deltaZeit);
-	checkCollisions();
+    runSprites(deltaZeit);
+    runTimers(deltaZeit);
+    gameLoop(gesamtZeit, deltaZeit);
+    checkCollisions();
 }
 ----
 
@@ -98,8 +98,8 @@ rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM)
     .pos(0,0)
     // In der Spielschleife der Rakete wird diese bewegt
     .gameLoop((me, totaltime, deltatime) -> {
-		double strecke = strecke(deltatime, RAKETE_GESCHWINDIGKEIT);
-	    bewegeRakete(strecke);
+        double strecke = strecke(deltatime, RAKETE_GESCHWINDIGKEIT);
+        bewegeRakete(strecke);
     });
 ----
 
@@ -109,57 +109,68 @@ rakete = sprite(TYP_SPIELER, RAKETE_GROESSE, Gfx.ROCKET, Gfx.ROCKET_SCHIRM)
 == Lebensphasen
 
 |===
-|Phase | Beschreibung | Programmieren | Starten
+|Phase | Beschreibung | Programmieren | Starten | Default
 
 |Title
 |
 |`Daddel toTitle( () -> {...} )`
 |`void toTitle()`
+|Weiter zur Phase `Intro`
 
 |Intro
 |
 |`Daddel toIntro( () -> {...} )`
 |`void toIntro()`
+|Weiter zur Phase `Menu`
 
 |Menu
 |
 |`Daddel toMenu( () -> {...}  )`
 |`void toMenu()`
+|Weiter zur Phase `LevelIntro`
 
 |Setup
 |
 |`Daddel toSetup( () -> {...} )`
 |`void toSetup()`
+|Weiter zur Phase `Menu`
 
 |LevelIntro
 |
 |`Daddel toLevelIntro( () -> {...} )`
 |`void toLevelIntro()`
+|Weiter zur Phase `Level`
 
 |Level
 |
 |`Daddel toLevel( () -> {...} )`
 |`void toLevel()`
+|Weiter zur Phase `Credits`
+
 
 |GameOver
 |
 |`Daddel toGameOver( () -> {...} )`
 |`void toGameOver()`
+|Weiter zur Phase `Highscore`
 
 |WinGame
 |
 |`Daddel toWinGame( () -> {...} )`
 |`void toWinGame()`
+|Weiter zur Phase `Highscore`
 
 |Credits
 |
 |`Daddel toCredits( () -> {...} )`
 |`void toCredits()`
+|Weiter zur Phase `Exit`
 
 |Highscore
 |
 |`Daddel toHighscore( () -> {...} )`
 |`void toHighscore()`
+|Weiter zur Phase `Menu`
 |===
 
 .Beispiel für einen Title-Screen
@@ -225,103 +236,308 @@ In Daddel gibt es .. mehrere Einheiten, die eine wesentliche Rolle spielen:
 [#aktion-und-reaktion]
 == Aktion und Reaktion
 
-Die Spielmechanik basiert (im Gegensatz zu früheren Programmierstilen) *nicht* auf *imperativer Programmierung*.
+Die Spielmechanik basiert (im Gegensatz zu früheren Programmierstilen) nicht auf imperativer Programmierung.
 
 Warum eigentlich nicht?
+
+=== Imperative Programmierung
 
 Hier wird ein Programm Befehl für Befehl von oben nach unten abgearbeitet wird. Das ist leicht zu verstehen
 und zu lernen, wie eine Schritt-für-Schritt-Anleitung. Imperativ heisst: ich schicke meine Truppen los und kontrolliere alle ihre Bewegungen bis ins Detail. 
 
-Allerdings: ab einer bestimmten Zahl von Objekten (Sprites) ist das eine unmögliche Aufgabe. Ergebnis ist unübersichtlicher Mega-Monster-Spaghetti-Code.
+Allerdings: ab einer bestimmten Zahl von Objekten ist das eine unmögliche Aufgabe. Ergebnis ist unübersichtlicher Mega-Monster-Spaghetti-Code.
 
-Ein Beispiel:
-
-.Imperativ
+.Ein Beispiel:
 [code, java]
 ----
 init() {
-	auto = new Auto();
-	laterne1 = new Laterne();
-	laterne2 = new Laterne();
+    auto = new Auto();
+    laterne1 = new Laterne();
+    laterne2 = new Laterne();
 }
 
-gameloop() {
-	if (auto.tank().leer()) {
-	    auto.stop();
-	} else {
-		taste = warteAufTaste();
-		case (taste) {
-		    switch LEFT: auto.links(); break;
-		    switch RECHTS: auto.rechts(); break;
-		    switch HOCH: auto.gasgeben(); break;
-		    switch RUNTER: auto.bremsen(); break;
-		}
-	    auto.fahre();
-		if (auto.trifft(laterne1)) {
-		    auto.kaputt();
-		    laterne.kaputt();
-		} else if (auto.trifft(laterne2)) {
-			auto.kaputt();
-			laterne2.kaputt();
-		}
-	} 
+gameloop(zeit) {
+    if (auto.istKaputt()) {
+        return;
+    }
+    if (auto.tank().leer()) {
+        auto.stop();
+        return;
+    }
+    taste = warteAufTaste();
+    case (taste) {
+        switch LEFT: auto.links(); break;
+        switch RECHTS: auto.rechts(); break;
+        switch HOCH: auto.gasgeben(); break;
+        switch RUNTER: auto.bremsen(); break;
+    }
+    auto.fahre(zeit);
+    if (auto.trifft(laterne1)) {
+        auto.kaputt();
+        laterne.kaputt();
+    } else if (auto.trifft(laterne2)) {
+        auto.kaputt();
+        laterne2.kaputt();
+    }
 }
 ----
 
-Wie wärs mit einer kleinen Programmieraufgabe:
+Das sieht noch ganz manierlich aus. Nachdem dein Spiel jetzt schon ganz hübsch aussieht, hast du noch ein paar Ideen für
+ein paar zusätzliche Features:
 
-* erweitere das Programm um 
-** ein programmgesteuertes Taxi 
-** einen Bagger und eine Fahrradrikscha
-** dazu ein paar Laternen und Reihe von Müllcontainern und Pollern zum Umfahren.
+* ein programmgesteuertes Taxi 
+* einen Bagger und eine Fahrradrikscha
+* dazu ein paar Laternen und Reihe von Müllcontainer und Poller zum Umfahren.
 
-* Wenn du damit durch bist, füge ein weiteres Auto für einen Mehrspieler-Modus hinzu.
+Danach fällt dir ein, dass ein weiteres Auto für einen Mehrspieler-Modus auch ganz schön wäre.
 
-Nicht so schön?
+Selbst mit Hilfe verschiedener Hilfsmethoden wird es kaum gelingen, das Programm übersichtlich und vor allem erweiterbar zu halten. Zuviel ist miteinander verwoben. 
 
-Die Welt besteht halt aus vielen Individuen, und Dinge passieren durcheinander.
-Es ist viel leichter, auf Ereignisse zu reagieren, anstatt alles im Voraus zu planen.
+=== Ereignisbasierte Programmierung
 
-Der Programmierstil dahinter nennt sich *ereignisbasierte Programmierung*. Ein Druck auf eine Taste ist ein Ereignis, auf das mit ein paar Befehlen regiert wird. Ebenso wird auf eine Kollision nur reagiert (alle Beteiligten gehen kaputt).
+Die Welt besteht nun einmal aus vielen Individuen, und Dinge passieren durcheinander.
+Es ist viel leichter, auf Ereignisse zu reagieren, anstatt alles im Voraus zu planen und zu kontrollieren.
 
-Das Ganze ließe sich dann so beschreiben:
+Ein Druck auf eine Taste ist ein Ereignis, auf das mit ein paar Befehlen regiert wird. Ebenso wird auf eine Kollision lediglich reagiert (alle Beteiligten gehen kaputt).
 
-.Ereignisorientiert
+.Das sieht dann so aus:
 [code, java]
 ----
 init() {
-	auto = new Auto();
-	laterne1 = new Laterne();
-	laterne2 = new Laterne();
+    auto = new Auto();
 
-	auto.kollidiert(other -> {
-	    auto.kaputt();
-	    other.kaputt();
-	});
+    auto.kollidiert(other -> {
+        auto.kaputt();
+        other.kaputt();
+    });
 
-	key(LEFT, key -> auto.links());
-	key(RIGHT, key -> auto.rechts());
-	key(HOCH, key -> auto.gasgeben());
-	key(RUNTER, key -> auto.bremsen());
-}
+    key(LEFT, key -> auto.links());
+    key(RIGHT, key -> auto.rechts());
+    key(HOCH, key -> auto.gasgeben());
+    key(RUNTER, key -> auto.bremsen());
 
-gameloop() {
-	if (auto.tank().leer()) {
-	    auto.stop();
-	} else {
-	    auto.fahre();
-	} 
+    auto.gameloop((zeit) -> {
+        if (auto.tank().leer()) {
+            auto.stop();
+        } else {
+            auto.fahre(zeit);
+        } 
+    });
+
+    laterne1 = new Laterne();
+    laterne2 = new Laterne();
 }
 ----
 
-Und nochmal:
+Nun kommen dazu: das automatische Taxi, der Bagger, die Fahrradrikscha, mehr Laternen, Müllkontainer und Poller und ein weiteres Auto.
 
-* erweitere das Programm um 
-** ein programmgesteuertes Taxi
-** einen Bagger 
-** ... usw. (siehe oben)
+.Erweiterte Version:
+[code, java]
+----
+ANZAHL_LATERNEN = 20;
+ANZAHL_CONTAINER = 5;
+ANZAHL_POLLER = 15;
 
-Das klappt mit obigem Code recht problemlos, ohne dass es unbersichtlich wird.
+init() {
+    auto1 = new Auto();
+
+    auto1.kollidiert(other -> {
+        auto.kaputt();
+        other.kaputt();
+    });
+
+    key(A, key -> auto1.links());
+    key(D, key -> auto1.rechts());
+    key(W, key -> auto1.gasgeben());
+    key(S, key -> auto1.bremsen());
+
+    auto1.gameloop((zeit) -> {
+        if (auto1.tank().leer()) {
+            auto1.stop();
+        } else {
+            auto1.fahre(zeit);
+        } 
+    });
+
+    auto2 = new Auto();
+
+    auto2.kollidiert(other -> {
+        auto.kaputt();
+        other.kaputt();
+    });
+
+    key(J, key -> auto2.links());
+    key(L, key -> auto2.rechts());
+    key(I, key -> auto2.gasgeben());
+    key(K, key -> auto2.bremsen());
+
+    auto2.gameloop((zeit) -> {
+        if (auto2.tank().leer()) {
+            auto2.stop();
+        } else {
+            auto2.fahre(zeit);
+        } 
+    });
+
+    taxi = new Taxi();
+
+    taxi.gameloop(zeit -> {
+        // automatische Taxisteuerung ...
+    });
+
+    taxi.kollidiert(other -> {
+        taxi.kaputt();
+        other.kaputt();
+    });
+    
+    rikscha = new Rikscha();
+
+    rikscha.gameloop(zeit -> {
+        // automatische Rikschasteuerung ...
+    });
+
+    rikscha.kollidiert(other -> {
+        rikscha.kaputt();
+        other.kaputt();
+    });
+
+    bagger = new Bagger();
+
+    bagger.gameloop(zeit -> {
+        // automatische Baggersteuerung ...
+    });
+
+    bagger.kollidiert(other -> {
+        bagger.kaputt();
+        other.kaputt();
+    });
+
+    List<Laterne> laternen = new ArrayList<>();
+    for (int i=0; i<ANZAHL_LATERNEN; i++) {
+        laternen.add(new Laterne());
+    }
+
+    List<Container> container = new ArrayList<>();
+    for (int i=0; i<ANZAHL_CONTAINER; i++) {
+        container.add(new Container());
+    }
+
+    List<Poller> poller = new ArrayList<>();
+    for (int i=0; i<ANZAHL_POLLER; i++) {
+        poller.add(new Poller());
+    }
+}
+----
+
+.Jetzt könnte man noch ein paar Sachen in Methoden auslagern:
+[code, java]
+----
+ANZAHL_LATERNEN = 20;
+ANZAHL_CONTAINER = 5;
+ANZAHL_POLLER = 15;
+
+init() {
+    auto1 = erzeugeAuto(A,D,W,S);
+    auto2 = erzeugeAuto(J,L,I,K);
+    taxi = erzeugeTaxi();        
+    rikscha = erzeugeRikscha();
+    bagger = erzeugeBagger();
+    laternen = erzeugeLaternen();
+    container = erzeugeContainer();
+    poller = erzeugePoller();
+}    
+
+Auto erzeugeAuto(KeyCode links, KeyCode rechts, KeyCode gas, KeyCode bremse) {
+    Auto auto = new Auto();
+    
+    auto1.kollidiert(other -> {
+        auto.kaputt();
+        other.kaputt();
+    });
+
+    key(links, key -> auto1.links());
+    key(rechts, key -> auto1.rechts());
+    key(gas, key -> auto1.gasgeben());
+    key(bremse, key -> auto1.bremsen());    
+
+    auto.gameloop((zeit) -> {
+        if (auto.tank().leer()) {
+            auto.stop();
+        } else {
+            auto.fahre(zeit);
+        } 
+    });
+    return auto;
+}
+
+Taxi erzeugeTaxi() {
+    Taxi taxi = new Taxi();
+
+    taxi.gameloop(zeit -> {
+        // automatische Taxisteuerung ...
+    });
+
+    taxi.kollidiert(other -> {
+        taxi.kaputt();
+        other.kaputt();
+    });
+    return taxi;
+}
+
+Rikscha erzeugeRikscha() {
+    Rikscha rikscha = new Rikscha();
+
+    rikscha.gameloop(zeit -> {
+        // automatische Rikschasteuerung ...
+    });
+
+    rikscha.kollidiert(other -> {
+        rikscha.kaputt();
+        other.kaputt();
+    });
+    return rikscha;
+}
+
+Bagger erzeugeBagger() {
+    Bagger bagger = new Bagger();
+
+    bagger.gameloop(zeit -> {
+        // automatische Baggersteuerung ...
+    });
+
+    bagger.kollidiert(other -> {
+        bagger.kaputt();
+        other.kaputt();
+    });
+    return bagger;
+}
+
+List<Laterne> erzeugeLaternen();
+    List<Laterne> laternen = new ArrayList<>();
+    for (int i=0; i<ANZAHL_LATERNEN; i++) {
+        laternen.add(new Laterne());
+    }
+    return laternen;
+}
+
+List<Container> erzeugeContainer();
+    List<Container> container = new ArrayList<>();
+    for (int i=0; i<ANZAHL_CONTAINER; i++) {
+        container.add(new Container());
+    }
+    return container;
+}
+
+List<Poller> erzeugePoller();
+    List<Poller> poller = new ArrayList<>();
+    for (int i=0; i<ANZAHL_POLLER; i++) {
+        poller.add(new Poller());
+    }
+    return poller;
+}
+----
+
+Das klappt jetzt recht problemlos, ohne dass es unbersichtlich wird.
 Dinge passieren. Die Spieleengine kümmert sich darum, Ereignisse bekannt zu machen. 
 Das Programm reagiert. Fertig.
 
